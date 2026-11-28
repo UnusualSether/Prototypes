@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f2061c161f44a348b9afce026f30b56, type: 3}
+  m_Name: TankWalkExchange
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationProfile
+  EnemyTipe: Tank
+  ClipList:
+  - BaseClip: {fileID: 7400000, guid: 1d53d92e816d6db4dbfca0bec60aaca6, type: 2}
+    OverrideClip: {fileID: 7400000, guid: 0b1a3b5e7f6433c4cb5b4dabe56a939d, type: 2}
+  - BaseClip: {fileID: 7400000, guid: 90f884bd11b20a9429866179b1866641, type: 2}
+    OverrideClip: {fileID: 7400000, guid: 3ba2b60b80b87a948bafb5cd10795a12, type: 2}
+  - BaseClip: {fileID: 7400000, guid: cb81688ed97abf8438bfb5bc7339da4d, type: 2}
+    OverrideClip: {fileID: 7400000, guid: c77259e4a30c3d941a569333ac1be025, type: 2}
+  - BaseClip: {fileID: 7400000, guid: 9dc55a79eb40e4b40846fabc96833697, type: 2}
+    OverrideClip: {fileID: 7400000, guid: f3018a0d45fc7ae47bdab530588f398c, type: 2}
+  - BaseClip: {fileID: 7400000, guid: 0b1a311fb31aa814f9e6caf787bc7365, type: 2}
+    OverrideClip: {fileID: 7400000, guid: 3591d2178a8c87c49b23e88d7c41a324, type: 2}
+  - BaseClip: {fileID: 7400000, guid: cf1b68cd81e465c4db57a5f3717806cd, type: 2}
+    OverrideClip: {fileID: 7400000, guid: 52f1fe5803266d448bb8eb94e5de25c4, type: 2}
+  - BaseClip: {fileID: 7400000, guid: 98a8c79b6e078cb4c9577ed07e050081, type: 2}
+    OverrideClip: {fileID: 7400000, guid: 2a6461a78b5d2c043bf948a770465b93, type: 2}
+  - BaseClip: {fileID: 7400000, guid: 52817defee3aaaf4fab77dea6c371466, type: 2}
+    OverrideClip: {fileID: 7400000, guid: e4ba989ac96a7bb44937840405acd360, type: 2}
