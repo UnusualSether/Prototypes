@@ -6,7 +6,7 @@ using UnityEngine;
 // Controls the pathFinding of the 3D zombie in the game world
 // 
 
-public class Enemy3dBehaviour : MonoBehaviour //!!!!!! PLACE THIS IN A NOTHER SCRIPT FILE, THIS IS A TEMPORARY PLACEHOLDER !!!!!!//
+public class Enemy3dBehaviour : MonoBehaviour 
 {
     public PathFolower pathFolower; // Reference to the PathFolower component attached to the 3D zombie prefab
     public EightWayAnimationCTLR eightWayAnimationCTLR; // Reference to the EightWayAnimationCTLR component attached to the 3D zombie prefab
@@ -81,10 +81,8 @@ public class Enemy3dBehaviour : MonoBehaviour //!!!!!! PLACE THIS IN A NOTHER SC
 
         Debug.Log("Stopped coroutine");
         StopAllCoroutines();
-
+        pathFolower.StopWalk();
         StartCoroutine(Stun(2));
-
-        
     }
 
 
@@ -169,9 +167,9 @@ public class Enemy3dBehaviour : MonoBehaviour //!!!!!! PLACE THIS IN A NOTHER SC
         {
             if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : ThisZombieTakesDamage called for this zombie.");
             StopAllCoroutines();
-            StartCoroutine(Stun(0.5f));
+            pathFolower.StopWalk();
+            StartCoroutine(Stun(1.5f));
             eightWayAnimationCTLR.Damaged();
-            RemakePath();
         }
     }
 

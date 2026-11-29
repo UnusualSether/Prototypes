@@ -122,12 +122,16 @@ public class PathFolower : MonoBehaviour
         }
     }
 
-    public void aimIntoPosition(Vector3 target, Action startCall = null, Action endCall = null)
+    public void aimIntoPosition(Vector3 target, Action startCall = null, Action endCall = null) //Player Turning Function (Used By PlayerControl)
     {
         StopAllCoroutines();
         StartCoroutine(TurnToTargetCoroutine(target, startCall, endCall));
     }
-
+    public void StopWalk() // Stop the walking coroutine and reset the walking state (Is Used By Enemy3dBehaviour)
+    {   
+        StopAllCoroutines();
+        IsWalking = false;
+    }
 
     private void WalkPath(int index = 0)
     {
