@@ -1,9 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// Passos por distância percorrida (funciona sem animação).
-/// Se o seu jogo tem pulo/queda, prefira Animation Events com SfxEmitter.Play("footstep").
-/// </summary>
+
 public class FootstepPlayer : MonoBehaviour
 {
     [SerializeField] private string sfxId = "footstep";

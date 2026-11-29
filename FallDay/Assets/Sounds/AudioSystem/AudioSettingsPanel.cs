@@ -1,12 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Liga os 3 sliders (Master, Music, SFX) do UI Toolkit aos volumes do jogo.
-/// Use um componente para o menu principal (containerName = SoundController)
-/// e outro para o menu de pausa (containerName = ScreenSetting).
-/// Os dois ficam sincronizados e o valor é salvo.
-/// </summary>
+
 public class AudioSettingsPanel : MonoBehaviour
 {
     [SerializeField] private UIDocument document;

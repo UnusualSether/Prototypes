@@ -1,10 +1,7 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Volumes escolhidos pelo jogador (0 a 1), salvos em PlayerPrefs.
-/// Todos os sliders (menu e pausa) usam esta classe, então ficam sempre sincronizados.
-/// </summary>
+
 public static class GameAudioSettings
 {
     private const string MasterKey = "MasterVol";
@@ -33,9 +30,7 @@ public static class GameAudioSettings
         set => Store(ref sfx, SfxKey, value);
     }
 
-    // Ganho final aplicado nos AudioSources. A curva quadrática faz o slider "soar" mais natural.
-    // Com AudioMixer ligado no AudioManager (MixerMode), o mixer já controla o volume em dB,
-    // então o ganho aqui vira 1 para não aplicar o volume duas vezes.
+    
     public static bool MixerMode;
 
     public static float MusicGain => MixerMode ? 1f : Curve(Master) * Curve(Music);

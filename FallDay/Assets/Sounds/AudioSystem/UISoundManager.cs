@@ -13,7 +13,7 @@ public class UISoundManager : MonoBehaviour
         public string name;
         public AudioClip clip;
         [Range(0f,1f)]public float volume = 1f;
-        [Range(0f,0.3f)]public float pitchVariation = 0.05f; // padrão era 1f, fora do Range (pitch variava de 0 a 2)
+        [Range(0f,0.3f)]public float pitchVariation = 0.05f;
     }
     [Header("Sons")]
     [SerializeField] private List<SoudSet> sounds = new List<SoudSet>();
@@ -36,24 +36,24 @@ public class UISoundManager : MonoBehaviour
     {
         if (!_lookup.TryGetValue(soundName, out var s) || s.clip == null)
         {
-            // Não existe aqui: tenta na biblioteca de SFX do AudioManager
+            
             AudioManager.Play(soundName);
             return;
         }
 
-        // Se o AudioManager usa AudioMixer, este source passa pelo mesmo grupo de SFX
+        
         if (_source.outputAudioMixerGroup == null && AudioManager.SfxGroup != null)
             _source.outputAudioMixerGroup = AudioManager.SfxGroup;
 
         _source.pitch = 1f + Random.Range(-s.pitchVariation, s.pitchVariation);
-        _source.PlayOneShot(s.clip, s.volume * GameAudioSettings.SfxGain); // respeita o slider de SFX/Master
+        _source.PlayOneShot(s.clip, s.volume * GameAudioSettings.SfxGain); 
     }
 
-    // Registra o som em um botão (dispara no clique)
+   
     public void Bind(Button button, string soundName)
     {
         if (button == null) return;
-        button.AddToClassList("no-click-sound"); // evita som duplo com o UiClickSounds
+        button.AddToClassList("no-click-sound"); 
         button.RegisterCallback<ClickEvent>(_ => Play(soundName));
     }
 

@@ -1,18 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Sons de UI automáticos para todo um UIDocument (menu, pausa, HUD...), sem ligar botão por botão.
-/// Coloque um componente em CADA GameObject que tenha um UIDocument.
-///
-/// - Clique: todo Button/Toggle e todo cabeçalho de aba do TabView toca "clickId".
-///   Outros elementos podem receber a classe USS "click-sound".
-/// - Som específico: a classe USS "sfx-NOME" faz o elemento tocar o som NOME no lugar do clique padrão
-///   (ex.: classe "sfx-Confirm" toca o id "Confirm").
-/// - Slider: todo Slider toca "slideId" ao ser movido (o cooldown do SfxEntry evita spam). Vazio = desligado.
-/// - A classe USS "no-click-sound" desativa qualquer som em um elemento (e nos filhos dele).
-/// - Debug Log: mostra no Console em qual elemento você clicou e o que foi decidido.
-/// </summary>
 public class UiClickSounds : MonoBehaviour
 {
     [SerializeField] private UIDocument document;
@@ -30,7 +18,6 @@ public class UiClickSounds : MonoBehaviour
     {
         root = document.rootVisualElement;
 
-        // Ignora eventos de slider do início (valores iniciais sendo aplicados pelos scripts)
         ignoreUntil = Time.unscaledTime + 0.5f;
 
         root.RegisterCallback<ClickEvent>(OnClick, TrickleDown.TrickleDown);
@@ -48,12 +35,12 @@ public class UiClickSounds : MonoBehaviour
     {
         var target = evt.target as VisualElement;
 
-        // Sobe a hierarquia: o clique pode cair em um ícone/label dentro do botão
+       
         for (var ve = target; ve != null && ve != root; ve = ve.parent)
         {
             if (ve.ClassListContains("no-click-sound"))
             {
-                if (debugLog) Debug.Log($"[UiClickSounds] '{target.name}' bloqueado por no-click-sound (em '{ve.name}').", this);
+                if (debugLog) Debug.Log($"[UiClickSounds] '{target.name}' bloqueado por no-click-sound (em '{ve.name}').", this);//IA Teste
                 return;
             }
 
@@ -72,7 +59,7 @@ public class UiClickSounds : MonoBehaviour
         }
 
         if (debugLog)
-            Debug.Log($"[UiClickSounds] clique em '{target?.name}' sem som: não é botão, toggle, aba, nem tem a classe click-sound.", this);
+            Debug.Log($"[UiClickSounds] clique em '{target?.name}' sem som: não é botão, toggle, aba, nem tem a classe click-sound.", this);//IA Teste
     }
 
     private void OnSlide(ChangeEvent<float> evt)
@@ -82,7 +69,7 @@ public class UiClickSounds : MonoBehaviour
 
         for (var ve = evt.target as VisualElement; ve != null && ve != root; ve = ve.parent)
         {
-            // O ScrollView tem um Slider interno: não toca som ao rolar a lista
+           
             if (ve is Scroller || ve.ClassListContains("no-click-sound")) return;
         }
 

@@ -25,10 +25,7 @@ public class SfxEntry
     public float cooldown = 0.04f;
 }
 
-/// <summary>
-/// Grupo de efeitos sonoros. Sugestão: uma biblioteca para UI, uma para o jogador, uma para inimigos/explosões.
-/// Botão direito no Project > Create > Audio > Sfx Library.
-/// </summary>
+
 [CreateAssetMenu(menuName = "Audio/Sfx Library", fileName = "NewSfxLibrary")]
 public class SfxLibrary : ScriptableObject
 {

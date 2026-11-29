@@ -1027,6 +1027,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60bac88d75bc8754aaebebb1d46a7ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIGameController
+  closeDelayMs: 100
 --- !u!114 &974282079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1058,6 +1059,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UiClickSounds
   document: {fileID: 974282077}
   clickId: ui_click
+  slideId: ui_slide
+  debugLog: 0
 --- !u!1 &1088469939
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,7 @@ public class PauseGame : MonoBehaviour
     [SerializeField] private GameObject PauseMenu;
     private Button PauseButton;
 
-    // Variável para controlar o estado atual do pause
+    
     private bool isPaused = false;
 
     private void OnEnable()
@@ -20,7 +20,7 @@ public class PauseGame : MonoBehaviour
 
             if (PauseButton != null)
             {
-                // O botão do UI Toolkit agora é a única forma de pausar/despausar
+                
                 PauseButton.clicked += TogglePause;
             }
         }

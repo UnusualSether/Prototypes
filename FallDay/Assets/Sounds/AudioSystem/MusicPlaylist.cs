@@ -1,10 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Uma lista de músicas. Crie quantas quiser: Menu, Gameplay, Chefe, Caverna, Sala 3...
-/// Botão direito no Project > Create > Audio > Music Playlist.
-/// </summary>
+
 [CreateAssetMenu(menuName = "Audio/Music Playlist", fileName = "NewPlaylist")]
 public class MusicPlaylist : ScriptableObject
 {

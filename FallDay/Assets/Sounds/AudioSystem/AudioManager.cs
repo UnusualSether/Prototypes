@@ -4,23 +4,15 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// AudioManager unificado:
-///  - PARTE ANTIGA (mantida): sons de conexão/tiro ligados aos eventos do GameHandler.
-///  - PARTE NOVA: música com playlists/crossfade, biblioteca de SFX por id e volumes salvos.
-///
-/// API nova (de qualquer script):
-///   AudioManager.PlayMusic(playlist);   AudioManager.StopMusic();
-///   AudioManager.Play("ui_click");      AudioManager.PlayAt("explosion", transform.position);
-/// </summary>
+
 public class AudioManager : MonoBehaviour
 {
-    //Singleton para garantir que exista apenas UM AudioManager 
+     
     public static AudioManager Instance { get; private set; }
     public static MusicPlaylist CurrentPlaylist => Instance != null ? Instance.currentPlaylist : null;
     public static AudioMixerGroup SfxGroup => Instance != null ? Instance.sfxGroup : null;
 
-    // ===================== PARTE ANTIGA (campos mantidos) =====================
+    // ===================== PARTE ANTIGA (codigo antigo) =====================
 
     [Header("Configurações de Áudio")]
     [Tooltip("Local AudioManager")]
@@ -38,17 +30,17 @@ public class AudioManager : MonoBehaviour
 
     private GameHandler gameHandler;
 
-    // ===================== PARTE NOVA (campos) =====================
+    // ===================== PARTE NOVA (Codigo novo) =====================
 
-    [Header("Novo sistema - Bibliotecas de SFX (UI, Player, Inimigos...)")]
+    [Header("Novo sistema - Bibliotecas de SFX (UI, Player, Inimigos)")]
     [SerializeField] private List<SfxLibrary> sfxLibraries = new List<SfxLibrary>();
 
     [Header("Novo sistema - SFX")]
     [Tooltip("Quantos sons do pool podem tocar ao mesmo tempo.")]
     [SerializeField, Min(1)] private int sfxVoices = 16;
 
-    [Header("Novo sistema - AudioMixer (opcional)")]
-    [Tooltip("Se preenchido, o mixer controla os volumes (em dB) e os sources são roteados para os grupos abaixo. Vazio = volume aplicado direto nos AudioSources.")]
+    [Header("Novo sistema - AudioMixer")]
+    [Tooltip("Se preenchido, o mixer controla os volumes (em dB) e os sources são roteados para os grupos abaixo. ")]
     [SerializeField] private AudioMixer mixer;
     [SerializeField] private AudioMixerGroup musicGroup;
     [SerializeField] private AudioMixerGroup sfxGroup;
@@ -72,10 +64,8 @@ public class AudioManager : MonoBehaviour
     private readonly Dictionary<string, SfxEntry> sfxLookup = new Dictionary<string, SfxEntry>();
     private readonly Dictionary<string, float> sfxLastPlayed = new Dictionary<string, float>();
 
-    // ===================== CICLO DE VIDA =====================
+    // Ciclo de vida
 
-    // Cria o AudioManager sozinho em qualquer cena, se existir um prefab em Resources/AudioManager.
-    // (Permite dar Play direto em um level sem passar pelo menu.)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
@@ -86,7 +76,7 @@ public class AudioManager : MonoBehaviour
 
     void Awake()
     {
-        //Esse audio Manager é unico em cena,
+        
         if (Instance == null)
         {
             Instance = this;
@@ -94,7 +84,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            // Destruimos ele para não duplicar o som
+            
             Destroy(gameObject);
             return;
         }
@@ -105,17 +95,17 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        // Caso o manager já exista quando a cena começa, liga os eventos do GameHandler dela
+        
         if (Instance == this)
         {
             HookGameHandler();
-            ApplyMixer(); // reaplica: alguns Unity ignoram SetFloat feito no Awake
+            ApplyMixer(); 
         }
     }
 
     void OnEnable()
     {
-        // Identifica o inicio de uma nova cena
+        
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -127,13 +117,13 @@ public class AudioManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (Instance != this) return; // ignora duplicatas que serão destruídas
+        if (Instance != this) return; 
         HookGameHandler();
     }
 
     private void HookGameHandler()
     {
-        //Limpa eventos antigos (Safe)
+        
         DesinscreverEventos();
 
 
@@ -169,18 +159,18 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // ===================== PARTE ANTIGA (sons dos eventos do jogo) =====================
-    // Agora também respeitam o volume de SFX e o Master escolhidos no menu.
+    // ==================== PARTE ANTIGA (codigo antigo(sons dos eventos)) ====================
+    
 
     private void TocarTickConexao()
     {
 
         sfxSource.pitch = Random.Range(0.95f, 1.05f);
         sfxSource.PlayOneShot(linkClick, GameAudioSettings.SfxGain);
-        //aqui usamos o pitch, para criar uma aleatoriedade no som para tirar a robotização dele.
+        
     }
 
-    private void TocarSucessoLigacao(int dano) //Recebe o dano, podendo ser usado para trabalhar o volume do tiro com base no dano obtido
+    private void TocarSucessoLigacao(int dano) 
     {
         sfxSource.pitch = 1f;
         sfxSource.PlayOneShot(shootSucess, GameAudioSettings.SfxGain);
@@ -192,11 +182,11 @@ public class AudioManager : MonoBehaviour
         sfxSource.PlayOneShot(linkFail, GameAudioSettings.SfxGain);
     }
 
-    // ===================== PARTE NOVA =====================
+    // ===================== PARTE NOVA (codigo novo) ==================
 
     private void InitNewAudio()
     {
-        // Se o sfxSource não foi ligado no Inspector, cria um para não quebrar os sons antigos
+        
         if (sfxSource == null)
         {
             sfxSource = gameObject.AddComponent<AudioSource>();
@@ -233,7 +223,7 @@ public class AudioManager : MonoBehaviour
             {
                 if (string.IsNullOrEmpty(entry.id)) continue;
                 if (sfxLookup.ContainsKey(entry.id))
-                    Debug.LogWarning($"[Audio] Id de SFX repetido: '{entry.id}' (o último da lista vale).", lib);
+                    Debug.LogWarning($"[Audio] Id de SFX repetido: '{entry.id}' (o último da lista vale).", lib);//IA teste
                 sfxLookup[entry.id] = entry;
             }
         }
@@ -247,7 +237,7 @@ public class AudioManager : MonoBehaviour
 
         GameAudioSettings.MixerMode = true;
 
-        // Os sons antigos (sfxSource) também passam pelo grupo de SFX, se ainda não tiverem grupo
+        
         if (sfxSource != null && sfxSource.outputAudioMixerGroup == null)
             sfxSource.outputAudioMixerGroup = sfxGroup;
 
@@ -255,8 +245,7 @@ public class AudioManager : MonoBehaviour
         ApplyMixer();
     }
 
-    // Aplica Master/Music/SFX no mixer (em dB) no início do jogo e a cada mudança de slider,
-    // não só quando o menu abre.
+    
     private void ApplyMixer()
     {
         if (mixer == null) return;
@@ -310,7 +299,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        if (playlist == currentPlaylist && !restart) return; // já está tocando
+        if (playlist == currentPlaylist && !restart) return; 
 
         currentPlaylist = playlist;
         trackIndex = -1;
@@ -333,7 +322,7 @@ public class AudioManager : MonoBehaviour
         var src = musicSources[to];
         src.Stop();
         src.clip = clip;
-        src.loop = currentPlaylist.tracks.Count == 1; // playlist de 1 música fica em loop
+        src.loop = currentPlaylist.tracks.Count == 1; 
         musicBase[to] = currentPlaylist.volume;
         musicFade[to] = 0f;
         src.Play();
@@ -363,7 +352,7 @@ public class AudioManager : MonoBehaviour
         return tracks[trackIndex];
     }
 
-    // Passa para a próxima música um pouco antes da atual acabar (crossfade)
+   
     private void TryAdvanceTrack()
     {
         if (currentPlaylist == null || !Application.isFocused || AudioListener.pause) return;
@@ -477,7 +466,7 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        // Todos ocupados: reaproveita o mais antigo
+        
         var s = sfxPool[sfxNext];
         sfxNext = (sfxNext + 1) % sfxPool.Length;
         return s;
@@ -485,9 +474,8 @@ public class AudioManager : MonoBehaviour
 
     #endregion
 
-    // ===================== BLOCO ANTIGO COMENTADO (mantido sem alterações) =====================
 
-    //Teste neu audioManager
+    //Teste new audioManager
 
 
 
