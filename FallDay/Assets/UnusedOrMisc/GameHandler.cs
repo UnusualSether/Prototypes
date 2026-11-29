@@ -1012,13 +1012,13 @@ public partial class GameHandler : MonoBehaviour
 
         List<int> neighbours = new List<int>();
         int cols = 6;
-        int rows = 7;
+        int rows = 6;
 
         int row = index / cols;
         int col = index % cols;
 
-        int[] dr = { -1, -1, -1, 0, 0, 1, 1, 1, 0 };
-        int[] dc = { -1, 0, 1, -1, 1, -1, 0, 1, 0 };
+        int[] dr = { -1, -1, -1, 0, 0, 1, 1, 1};
+        int[] dc = { -1, 0, 1, -1, 1, -1, 0, 1};
 
         for (int d = 0; d < 9; d++)
         {
