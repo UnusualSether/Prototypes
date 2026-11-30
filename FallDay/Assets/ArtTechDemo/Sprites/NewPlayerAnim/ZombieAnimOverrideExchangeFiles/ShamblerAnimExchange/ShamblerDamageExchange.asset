@@ -15,18 +15,18 @@ MonoBehaviour:
   EnemyTipe: Shambler
   ClipList:
   - BaseClip: {fileID: 7400000, guid: 1d53d92e816d6db4dbfca0bec60aaca6, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 334d55514b6e9e8409e0c56cf5f59867, type: 2}
   - BaseClip: {fileID: 7400000, guid: 90f884bd11b20a9429866179b1866641, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 91f589ba02d6843459ee5f189ca5c054, type: 2}
   - BaseClip: {fileID: 7400000, guid: cb81688ed97abf8438bfb5bc7339da4d, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 97105833c7331e240b9cc1e50d681128, type: 2}
   - BaseClip: {fileID: 7400000, guid: 9dc55a79eb40e4b40846fabc96833697, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 70036483e6a25df4e950f360e4a32cae, type: 2}
   - BaseClip: {fileID: 7400000, guid: 0b1a311fb31aa814f9e6caf787bc7365, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 9d57fe0ad47919d408de32d23485c81d, type: 2}
   - BaseClip: {fileID: 7400000, guid: cf1b68cd81e465c4db57a5f3717806cd, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: b45e243d082482f41b197c66d93929e5, type: 2}
   - BaseClip: {fileID: 7400000, guid: 98a8c79b6e078cb4c9577ed07e050081, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 20a28501a70fb18448971d2b82dc5621, type: 2}
   - BaseClip: {fileID: 7400000, guid: 52817defee3aaaf4fab77dea6c371466, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 6bf6c1a870727d846944eb4c742bafff, type: 2}

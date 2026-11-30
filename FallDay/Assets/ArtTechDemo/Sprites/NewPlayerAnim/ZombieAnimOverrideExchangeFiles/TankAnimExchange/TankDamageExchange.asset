@@ -15,18 +15,18 @@ MonoBehaviour:
   EnemyTipe: Tank
   ClipList:
   - BaseClip: {fileID: 7400000, guid: 1d53d92e816d6db4dbfca0bec60aaca6, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 097e137f56fe4cb41badb9b056e4b09b, type: 2}
   - BaseClip: {fileID: 7400000, guid: 90f884bd11b20a9429866179b1866641, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 8658158fca667914a98a56788ace0057, type: 2}
   - BaseClip: {fileID: 7400000, guid: cb81688ed97abf8438bfb5bc7339da4d, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 652a4f159600e6b4dad43351eb5d7656, type: 2}
   - BaseClip: {fileID: 7400000, guid: 9dc55a79eb40e4b40846fabc96833697, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 9b12c9cea3f495d4895ab011ce6406d0, type: 2}
   - BaseClip: {fileID: 7400000, guid: 0b1a311fb31aa814f9e6caf787bc7365, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: c0d277df02811a74eb4a4bb5f02d3211, type: 2}
   - BaseClip: {fileID: 7400000, guid: cf1b68cd81e465c4db57a5f3717806cd, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 78f8a46f7d5fcc74fbd2805847eae0f9, type: 2}
   - BaseClip: {fileID: 7400000, guid: 98a8c79b6e078cb4c9577ed07e050081, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: c4013e5574191fd4795aa5cab8f93935, type: 2}
   - BaseClip: {fileID: 7400000, guid: 52817defee3aaaf4fab77dea6c371466, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 8771cb09703613845981dcda01231527, type: 2}

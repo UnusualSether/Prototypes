@@ -15,18 +15,18 @@ MonoBehaviour:
   EnemyTipe: Runner
   ClipList:
   - BaseClip: {fileID: 7400000, guid: 7a0e5624c57286049b709a77cba11890, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: a1a3e2c603954ef43b2c0df6e8169353, type: 2}
   - BaseClip: {fileID: 7400000, guid: 97a8ca2a93238fe469d3b5d2021cd41b, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: dd4360b55a3f90b429380e3a8f3a7906, type: 2}
   - BaseClip: {fileID: 7400000, guid: 40677536ba555aa42a310646e792de76, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 2992f8617f165bb4db4ce138d5021ea6, type: 2}
   - BaseClip: {fileID: 7400000, guid: 008086e1a5606434ba680b1f853045be, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: dd04fbcb3eefb824db2b0f89d3cbaf9e, type: 2}
   - BaseClip: {fileID: 7400000, guid: 4a15bad94574fdc40b1505c82abb82e9, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: e7b4d0327dd257c47a8d6bcb322c3704, type: 2}
   - BaseClip: {fileID: 7400000, guid: 3acdb65eeb71300459bd393d8933dd88, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: bc3d59a5744f0ed449baa904a2795529, type: 2}
   - BaseClip: {fileID: 7400000, guid: 380109652dd1e2c43b5b83da5d29a443, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: 228219732d458084d92320e119f7bf12, type: 2}
   - BaseClip: {fileID: 7400000, guid: f0a96d3d4068a8c4a82aafa966b6bbec, type: 2}
-    OverrideClip: {fileID: 0}
+    OverrideClip: {fileID: 7400000, guid: bf9f02e96a682184995550b69b151d90, type: 2}
