@@ -156,6 +156,7 @@ public class Enemy3dBehaviour : MonoBehaviour
 
             if (IsPlayerInAttackRange())
             {
+                eightWayAnimationCTLR.Attack();
                 zombie.DealDamage();
             }
         }

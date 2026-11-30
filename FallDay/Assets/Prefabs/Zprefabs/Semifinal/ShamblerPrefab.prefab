@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3189743669285569295}
   - component: {fileID: 2742789770736684106}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: GameObjectShambler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -132,7 +132,7 @@ MonoBehaviour:
   pathFolower: {fileID: 2911725528273654127}
   directionSource: {fileID: 2596847730894956307}
   debug: 0
-  LockZombieAnimations: 0
+  LockAnimations: 0
 --- !u!114 &2742789770736684106
 MonoBehaviour:
   m_ObjectHideFlags: 0
