@@ -54,13 +54,13 @@ public class Enemy3dBehaviour : MonoBehaviour
     }
     public void startWalk() // This method is called by the 3DzombieGenerator when the zombie is spawned and is ready to start moving towards the player
     {
+        // Stop first: stopping after canWalk() would kill the attack coroutine if the zombie spawned already at the end of its path.
+        StopAllCoroutines();
+
         if (activationGate)
         {
-            pathFolower.FindPath();
-            pathFolower.canWalk();
+            RemakePath();
         }
-
-        StopAllCoroutines();
     }
 
     public void Pushback3DSpace()
@@ -98,11 +98,28 @@ public class Enemy3dBehaviour : MonoBehaviour
 
     }
 
+    public float path_retry_delay = 0.5f;
+
     public void RemakePath()
     {
         pathFolower.FindPath();
 
-        pathFolower.canWalk();
+        if (pathFolower.canWalk())
+        {
+            return;
+        }
+
+        // No walk started and the end wasn't reached (no path / empty path / too far from path start).
+        // Previously the zombie just stood there forever; retry instead so it recovers once a path exists.
+        if (debug) Debug.LogWarning($"{gameObject.name} Enemy3DBehaviour : Could not start a path, retrying in {path_retry_delay}s.");
+        StartCoroutine(RetryPath(path_retry_delay));
+    }
+
+    private IEnumerator RetryPath(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        RemakePath();
     }
     
     public void afterWalk()// To Add functions and other events justt in case
