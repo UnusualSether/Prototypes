@@ -4,9 +4,9 @@ using UnityEngine;
 public class ExplodingZombieTrinket : ZombieEffectCarryingTrinket, IZombieModifyingTrinket
 {
 
-    public ExplodingZombieTrinket()
+    public override ZombieEffect CreateEffect()
     {
-        effect = new ExplodingZombieEffect();
+        return new ExplodingZombieEffect();
     }
 
 }

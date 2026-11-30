@@ -342,7 +342,12 @@ public class TrinketManager
 
         foreach (ZombieEffectCarryingTrinket zomb_mod_trinket in equipped_trinkets.OfType<ZombieEffectCarryingTrinket>())
         {
-            to_return.Add(zomb_mod_trinket.effect);
+            var new_effect = zomb_mod_trinket.CreateEffect();
+
+            if (new_effect != null)
+            {
+                to_return.Add(new_effect);
+            }
         }
 
         if (to_return.Count == 0)
@@ -393,7 +398,15 @@ public interface IZombieModifyingTrinket
 
 public class ZombieEffectCarryingTrinket : Trinket, IZombieModifyingTrinket
 {
-    public ZombieEffect effect;
+    /// <summary>
+    /// Returns a NEW effect instance every call. Effects hold per-zombie state (attached_zombie, toggles),
+    /// so each spawned zombie must get its own instance instead of sharing one stored on the trinket asset.
+    /// Override this in each concrete trinket.
+    /// </summary>
+    public virtual ZombieEffect CreateEffect()
+    {
+        return null;
+    }
 }
 
 
