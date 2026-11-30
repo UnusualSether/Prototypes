@@ -414,7 +414,14 @@ public partial class GameHandler : MonoBehaviour
         {
             lineCanvas.generateVisualContent += OnDrawLines;
         }
-        currentEncounter = tutorial;
+        // The level scenes start in the Encounter state, so the starting room's tutorial encounter never goes
+        // through ActivateMinigame. Initialize it properly so the Tutorial asset's zombie count, spawn timer and
+        // SetParameters() are used (previously only currentEncounter was set, so enemyDefeatTarget stayed at its
+        // default of 1 and a QueuedEncounterData tutorial would crash on an empty queue).
+        if (tutorial != null)
+        {
+            InitializeEncounter(tutorial);
+        }
         
     }
 
