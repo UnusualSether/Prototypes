@@ -85,8 +85,6 @@ public class GeneralAnimator : MonoBehaviour
     {
         StartCoroutine(ShakeDoors(0.3f, 4f, door1, door2));
     }
-
-
     
     public IEnumerator DelayBeforeSceneReveal(int amount)
     {
