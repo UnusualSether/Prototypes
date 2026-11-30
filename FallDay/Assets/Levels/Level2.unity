@@ -1100,7 +1100,7 @@ MonoBehaviour:
   charTransform: {fileID: 1088469944}
   speed: 5
   Grid_Generator: {fileID: 187929143}
-  PathCtlr: {fileID: 0}
+  PathCtlr: {fileID: 1088469946}
   wayPointList: []
 --- !u!4 &1088469944
 Transform:

@@ -46,6 +46,21 @@ public class CharacterMove : MonoBehaviour
         charTransform = this.gameObject.GetComponent<Transform>();
         //navMesh = gameObject.GetComponent<NavMeshAgent>();
 
+        // Fallback for scenes where the PathCtlr reference wasn't assigned in the Inspector
+        // (Level2/Level3 had it empty, which threw in ManualMove when choosing a direction).
+        if (PathCtlr == null)
+        {
+            PathCtlr = GetComponent<PlayerControl>();
+
+            if (PathCtlr == null)
+            {
+                Debug.LogError($"[CharacterMove] {gameObject.name} has no PlayerControl assigned or attached; the player cannot move.");
+                return;
+            }
+
+            Debug.LogWarning($"[CharacterMove] PathCtlr was not assigned on {gameObject.name}; using the PlayerControl on the same GameObject.");
+        }
+
         PathCtlr.pathFolowerSetUp(Grid_Generator, OnTargetReached);
     }
 
