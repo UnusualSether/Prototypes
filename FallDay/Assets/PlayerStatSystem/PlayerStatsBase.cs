@@ -61,6 +61,7 @@ public class PlayerInstance
 
     public GameHandler player_handler;
 
+    public static event Action player_died;
     public PlayerStats stats = new PlayerStats();
 
     public float current_hp;
@@ -157,10 +158,17 @@ public class PlayerInstance
             current_hp -= lost_health;
         }
     }
-
+    public bool death_gate = false;
     public void PlayerDied()
     {
         Debug.Log("I Died!");
+
+        if (death_gate == false)
+        {
+            player_died?.Invoke();
+            death_gate = true;
+        }
+        
     }
 
     public bool DeathCheck(float damage)

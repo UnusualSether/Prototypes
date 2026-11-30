@@ -7,7 +7,9 @@ using UnityEngine.UI;
 public enum AnimationType
 {
     Door,
-    Stairs
+    Stairs,
+
+    Death
 }
 
 public class GeneralAnimator : MonoBehaviour
@@ -56,6 +58,12 @@ public class GeneralAnimator : MonoBehaviour
         {
             animator.SetTrigger("BuildStairs");
         }
+
+        if (type == AnimationType.Death)
+        {
+            animator.SetTrigger("DeathCloseIn");
+        }
+        
     }
 
     public void AnimationDoneFunc()

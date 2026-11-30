@@ -1,3 +1,4 @@
+using BetterSceneManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -146,12 +147,16 @@ public partial class GameHandler : MonoBehaviour
     #region EnableDisable
     void OnEnable()
     {
+
+        PlayerInstance.player_died += HandleDeath;
+
         ThreeDGameHandler.EncounterStarted += ActivateMinigame;
         ThreeDGameHandler.EncounterEnded += DeactivateMinigame;
         destroyZombie += _KillZombie;
         PlayerKilledAllZombies += GrantStoredReward;
         PlayerKilledAllZombies += GenerateNewRewardTrio;
         GameDisplay.RewardChosen += StoreChosenReward;
+        
 
         PlayerKilledAllZombies += LevelCheck;
         
@@ -265,6 +270,19 @@ public partial class GameHandler : MonoBehaviour
         Debug.Log("Calling Delegate");
         PlayerTookDamage?.Invoke(damage);
     }
+    #endregion
+
+    #region Player Death Handling
+    public void HandleDeath()
+    {
+        BetterSceneManager.LoadScene("MainMenu", AnimationType.Death);
+    }
+
+    public void PauseTime()
+    {
+
+    }
+
     #endregion
 
 

@@ -52,6 +52,9 @@ MonoBehaviour:
   whileControl: 0
   state: 0
   minimum_attack_distance: 2
+  pushback_distance: 0.5
+  pushback_stun_duration: 2
+  path_retry_delay: 0.5
 --- !u!114 &2826085645402498124
 MonoBehaviour:
   m_ObjectHideFlags: 0
