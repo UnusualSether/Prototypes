@@ -46,6 +46,9 @@
     border-bottom-width: 30px;
     border-left-width: 30px;
     color: rgba(255, 255, 255, 0.18);
+    /* Empty slot: translucent image. Must live here, NOT inline on the ZombieSpot elements in the UXML,
+       otherwise the inline value always wins and .zombieSpotOccupied below can't make it opaque. */
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.39);
 }
 
 .zombieSpotOccupied {
