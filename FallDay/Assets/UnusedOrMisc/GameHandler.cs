@@ -176,6 +176,8 @@ public partial class GameHandler : MonoBehaviour
 
         PlayerInstance.player_died -= HandleDeath;
 
+        UnPauseTime();
+
         player.Dispose();
 
         player = null;
@@ -286,7 +288,12 @@ public partial class GameHandler : MonoBehaviour
 
     public void PauseTime()
     {
+        Time.timeScale = 0f;
+    }
 
+    public void UnPauseTime()
+    {
+        Time.timeScale = 1f;
     }
 
     #endregion

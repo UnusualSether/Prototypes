@@ -83,7 +83,7 @@ public class GeneralAnimator : MonoBehaviour
 
     public void ShakeDoors()
     {
-        StartCoroutine(ShakeDoors(1.5f, 4f, door1, door2));
+        StartCoroutine(ShakeDoors(0.3f, 4f, door1, door2));
     }
 
 
@@ -91,7 +91,7 @@ public class GeneralAnimator : MonoBehaviour
     public IEnumerator DelayBeforeSceneReveal(int amount)
     {
 
-        yield return new WaitForSeconds(amount);
+        yield return new WaitForSecondsRealtime(amount);
 
         EndTransitionAnimation();
 
@@ -99,7 +99,7 @@ public class GeneralAnimator : MonoBehaviour
 
     public IEnumerator DelayBeforeLoadScene(float amount)
     {
-        yield return new WaitForSeconds(amount);
+        yield return new WaitForSecondsRealtime(amount);
 
         AnimationDone?.Invoke();
     }
@@ -108,7 +108,7 @@ public class GeneralAnimator : MonoBehaviour
     {
         var elapsed = 0f;
 
-        var door1_start_pos =door1.transform.position;
+        var door1_start_pos = door1.transform.position;
 
         var door2_start_pos = door1.transform.position;
 
