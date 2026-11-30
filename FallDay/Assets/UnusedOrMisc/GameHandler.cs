@@ -642,8 +642,16 @@ public partial class GameHandler : MonoBehaviour
     }
     public void ChangePrefrenceZombie(int newPreference)
     {
+        // Look the zombie up by id (not by list index) and ignore ids that no longer exist,
+        // instead of throwing ArgumentOutOfRange / picking the wrong zombie.
+        if (!zombieLookup.TryGetValue(newPreference, out Zombie preferredZombie))
+        {
+            if (debugisOn) Debug.LogWarning($"Tried to prefer zombie id {newPreference} but it no longer exists. Ignoring.");
+            return;
+        }
+
         preferenceZombie = newPreference;
-        ChangedPreferdZombie?.Invoke(ZombieList[preferenceZombie]);
+        ChangedPreferdZombie?.Invoke(preferredZombie);
         zombieToAimAt(); // call this to update the aim target after changing preference
     }
 
@@ -657,10 +665,11 @@ public partial class GameHandler : MonoBehaviour
         }
         if (preferenceZombie != nulledPreference)
         {
-            var foundZombie = zombieLookup[preferenceZombie];
-            if (foundZombie == null)
+            // TryGetValue: the indexer threw KeyNotFoundException for a stale id, so the fallback below never ran.
+            if (!zombieLookup.TryGetValue(preferenceZombie, out Zombie foundZombie) || foundZombie == null)
             {
                 Debug.Log("Preference zombie did not return a valid zombie! Auto aiming fail safe activating...");
+                preferenceZombie = nulledPreference;
                 ZombieAimChanged?.Invoke(ZombieList.First());
                 return ZombieList.First();
             }
