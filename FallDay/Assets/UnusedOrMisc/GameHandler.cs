@@ -173,6 +173,12 @@ public partial class GameHandler : MonoBehaviour
         PlayerKilledAllZombies -= GenerateNewRewardTrio;
         PlayerKilledAllZombies -= LevelCheck;
         ResetLists();
+
+        PlayerInstance.player_died -= HandleDeath;
+
+        player.Dispose();
+
+        player = null;
     }   
     #endregion
 

@@ -45,8 +45,8 @@ public class PlayerStats
 
 }
 
-        
-    
+
+
 
 
 
@@ -56,7 +56,7 @@ public class PlayerStats
 /// The player instance, contains their current hp and damage output, a TrinketManager, SoftCurrency gained in this run and PlayerStats.
 /// </summary>
 [System.Serializable]
-public class PlayerInstance
+public class PlayerInstance : System.IDisposable
 {
 
     public GameHandler player_handler;
@@ -80,8 +80,23 @@ public class PlayerInstance
 
     #endregion
 
+    bool disposed = false;
+    public void Dispose()
+    {
+        if (disposed) return;
 
-    
+        disposed = true;
+
+        GameHandler.PlayerTookDamage -= LoseHealth;
+
+        if (player_handler != null)
+        {
+            player_handler.ZombieKilled -= PlayerKilledZombie;
+            player_handler.PlayerKilledAllZombies -= PlayerClearedRoom;
+        }
+
+
+    }
     void PlayerKilledZombie(Zombie z)
     {
         DispatchEvent(TrinketEventType.OnKill);
@@ -109,6 +124,9 @@ public class PlayerInstance
     /// <param name="gained_health"></param>
     public void GainHealth(int gained_health)
     {
+
+        if (disposed) return;
+
         if (PlayerFullHP())
         {
             return;
@@ -149,6 +167,8 @@ public class PlayerInstance
     /// <param name="lost_health"></param>
     public void LoseHealth(float lost_health)
     {
+        if (disposed) return;
+
         if (DeathCheck(lost_health))
         {
             PlayerDied();
