@@ -200,33 +200,38 @@ public class Enemy3dBehaviour : MonoBehaviour
         }
     }
 
+    // Flat (x/z) distance to the player, ignoring height.
+    // (Previously it compared the signed x and z differences with &&, so it returned true whenever EITHER
+    // difference was <= minimum_attack_distance, including any negative one: a zombie on the far side of the
+    // player, or level with it on one axis but far away on the other, counted as "in range".)
     public bool IsPlayerInAttackRange()
     {
-        Vector3 player_pos = player.transform.position;
-        Vector3 diff = player_pos - this.transform.position;
+        Vector3 diff = player.transform.position - this.transform.position;
+        diff.y = 0f;
 
-        if (diff.x > minimum_attack_distance && diff.z > minimum_attack_distance)
-        {
-            return false;
-        }
-
-        else
-        {
-            return true;
-        }
+        return diff.magnitude <= minimum_attack_distance;
     }
 
     private IEnumerator DamegePlayerCorutine()
     {
 
         while(state == ZombieState.Attacking)
-        { 
+        {
             if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : DamegePlayerCorutine started attack coroutine whileLoop.");
             yield return new WaitForSeconds(zombie.enemyData.DamegeTimer);
 
             if (IsPlayerInAttackRange())
             {
                 zombie.DealDamage();
+            }
+            else
+            {
+                // Out of reach: go back to chasing the player's current position instead of idling in the attack state.
+                if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : Player out of attack range, approaching again.");
+                state = ZombieState.Approaching;
+                pathFolower.setNewTarget(player.transform.position);
+                RemakePath();
+                yield break;
             }
         }
     }
