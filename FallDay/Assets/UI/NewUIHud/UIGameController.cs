@@ -6,7 +6,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class UIGameController : MonoBehaviour
-{   //botão de pause em jogo
+{
+    [Header("Transições")]
+    [Tooltip("Tempo de transição do painel.")]
+    [SerializeField] private long closeDelayMs = 250;
+
+    //botão de pause em jogo
     private Button _pauseButton;
 
     //botões do menu pause
@@ -22,6 +27,11 @@ public class UIGameController : MonoBehaviour
 
     private VisualElement _screenButton;
     private VisualElement _screenSetting;
+
+    
+    // se o jogador abrir de novo antes dele acontecer.
+    private readonly Dictionary<VisualElement, IVisualElementScheduledItem> _timers =
+        new Dictionary<VisualElement, IVisualElementScheduledItem>();
 
     void Start()
     {
@@ -65,7 +75,7 @@ public class UIGameController : MonoBehaviour
         _pausePanel = root.Q<VisualElement>("PausePanel");
 
         _screenButton = root.Q<VisualElement>("ScreenButton");
-        
+
         _resumeButton = root.Q<Button>("ReturnGame");
         _setting = root.Q<Button>("Setting");
         //sair do jogo
@@ -74,19 +84,22 @@ public class UIGameController : MonoBehaviour
         //retornar para o pause 
         _screenSetting = root.Q<VisualElement>("ScreenSetting");
         _returnPause = root.Q<Button>("ReturnPause");
-        
+
     }
     #endregion
     #region Setup - Estado inicial da UI
     private void SetInitialState()
     {
-        
+        // Pause fechado, submenu de áudio fechado e menu principal do pause pronto
+        SetVisibleInstant(_pausePanel, false, "pause_panel_on", "pause_panel_off");
+        SetVisibleInstant(_screenSetting, false, "screen_setting_on", "screen_setting_off");
+        SetVisibleInstant(_screenButton, true, "screen_button_on", "screen_button_off");
     }
     #endregion
 
 
 
-    #region Setup - Registro de callbacks de clique/transição
+    #region Setup - Registro de callbacks de clique
     private void RegisterCallbacks()
     {
         //Abrir e fechar pause
@@ -101,58 +114,74 @@ public class UIGameController : MonoBehaviour
         _setting.RegisterCallback<ClickEvent>(OnSettingButtonClicker);
         _returnPause.RegisterCallback<ClickEvent>(ReturnPause);
 
-
-        // Checagem de fim de transição
-        _pausePanel.RegisterCallback<TransitionEndEvent>(OnTransicaoFinalizada);
-        _screenSetting.RegisterCallback<TransitionEndEvent>(OnTransicaoFinalizada);
-
+        
     }
     #endregion
 
-    #region Transições - Limpeza pós-animação
-    // Após a animação de saída terminar, remove a janela do layout (display: None)
-    // para não ocupar espaço/receber interação enquanto estiver invisível
-    private void OnTransicaoFinalizada(TransitionEndEvent evt)
+    #region Helpers de mostrar/esconder (fade por classe USS + display por código)
+
+    
+    private void ShowElement(VisualElement ve, string onClass, string offClass)
     {
-        if (_pausePanel.ClassListContains("pause_panel_off"))
+        CancelPending(ve);
+        ve.style.display = DisplayStyle.Flex;
+
+        _timers[ve] = ve.schedule.Execute(() =>
         {
-            _pausePanel.style.display = DisplayStyle.None;
-        }
-        if (_screenButton.ClassListContains("screen_button_off"))
+            ve.RemoveFromClassList(offClass);
+            ve.AddToClassList(onClass);
+        });
+    }
+
+    private void HideElement(VisualElement ve, string onClass, string offClass)
+    {
+        CancelPending(ve);
+        ve.RemoveFromClassList(onClass);
+        ve.AddToClassList(offClass);
+
+        _timers[ve] = ve.schedule.Execute(() => ve.style.display = DisplayStyle.None).StartingIn(closeDelayMs);
+    }
+
+    private void SetVisibleInstant(VisualElement ve, bool visible, string onClass, string offClass)
+    {
+        CancelPending(ve);
+        ve.RemoveFromClassList(visible ? offClass : onClass);
+        ve.AddToClassList(visible ? onClass : offClass);
+        ve.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    private void CancelPending(VisualElement ve)
+    {
+        if (_timers.TryGetValue(ve, out var timer))
         {
-            _screenButton.style.display = DisplayStyle.None;    
-        }
-        if (_screenSetting.ClassListContains("screen_setting_off"))
-        {
-            _screenSetting.style.display = DisplayStyle.None;   
+            timer.Pause();
+            _timers.Remove(ve);
         }
     }
+
     #endregion
 
-    //C
+    
 
     #region Janela pause
-    // Exibe a janela Pause e dispara a classe de animação de entrada
+    
     private void OnPauseButtonClicker(ClickEvent evt)
     {
-        _pausePanel.style.display = DisplayStyle.Flex;
-
-        _pausePanel.schedule.Execute(() =>
-        {
-            _pausePanel.RemoveFromClassList("pause_panel_off");
-            _pausePanel.AddToClassList("pause_panel_on");
-        });
-        Time.timeScale = 0.0000000000001f;
         
+        SetVisibleInstant(_screenSetting, false, "screen_setting_on", "screen_setting_off");
+        SetVisibleInstant(_screenButton, true, "screen_button_on", "screen_button_off");
+
+        ShowElement(_pausePanel, "pause_panel_on", "pause_panel_off");
+        Time.timeScale = 0.0000000000001f;
+
     }
 
     // Dispara a animação de saída da janela pause 
     private void Return(ClickEvent evnt)
     {
         Time.timeScale = 1;
-        _pausePanel.RemoveFromClassList("pause_panel_on");
-        _pausePanel.AddToClassList("pause_panel_off");
-        
+        HideElement(_pausePanel, "pause_panel_on", "pause_panel_off");
+
     }
     #endregion
 
@@ -160,48 +189,28 @@ public class UIGameController : MonoBehaviour
     #region Setting menu
     private void OnSettingButtonClicker(ClickEvent evt)
     {
-        _screenSetting.style.display = DisplayStyle.Flex;
-        
-
-        _screenSetting.schedule.Execute(() =>
-        {
-            _screenSetting.RemoveFromClassList("screen_setting_off");
-            _screenSetting.AddToClassList("screen_setting_on");
-
-            _screenButton.AddToClassList("screen_button_off");
-            _screenButton.RemoveFromClassList("screen_button_on");
-        });
-        
-
+        ShowElement(_screenSetting, "screen_setting_on", "screen_setting_off");
+        HideElement(_screenButton, "screen_button_on", "screen_button_off");
     }
 
-    // Dispara a animação de saída da janela pause 
+    
     private void ReturnPause(ClickEvent evnt)
     {
-        _screenButton.style.display = DisplayStyle.Flex;
-        _screenButton.schedule.Execute(() =>
-         {
-             _screenSetting.RemoveFromClassList("screen_setting_on");
-             _screenSetting.AddToClassList("screen_setting_off");
-
-             _screenButton.AddToClassList("screen_button_on");
-             _screenButton.RemoveFromClassList("screen_button_off");
-             
-         });
-
+        ShowElement(_screenButton, "screen_button_on", "screen_button_off");
+        HideElement(_screenSetting, "screen_setting_on", "screen_setting_off");
     }
-#endregion
+    #endregion
 
 
 
 
 
 
-    //sair do jogo
+    
     private void QuitGame(ClickEvent evt)
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene("Scenes/MainMenu");
+        SceneManager.LoadScene("Levels/MainMenu");
     }
 
 }
