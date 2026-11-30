@@ -93,6 +93,10 @@ public partial class ThreeDGameHandler : MonoBehaviour
 
     void OnEnable() 
     { 
+        // leftandrightnulling is static, so it still holds the previous level's last direction. A new level
+        // starts with a fresh room layout, so clear it (otherwise a button can be hidden / a choice ignored).
+        leftandrightnulling = SwipeDirection.None;
+
         //Room Culling Events
         //CharacterMove.PlayerMoved += CullOldRooms; 
         //CharacterMove.PlayerMoved += CullRoomList; 
@@ -130,6 +134,11 @@ public partial class ThreeDGameHandler : MonoBehaviour
         PlayerMadeDecision -= EndPlayerChoice;
         //PlayerSwipedOnChoice -= CatchDirection;
         CharacterMove.PlayerHasReachedNextPoint -= DeGatePlayerChoice;
+        // DirectionChosen is a STATIC event. Without this, every finished level left its destroyed
+        // ThreeDGameHandler subscribed, so on the next level one button press ran ProcessDirection once per
+        // previous level as well: the player was sent twice, the room grid shifted twice and the three-way
+        // rooms were built twice, leaving the waypoint list wrong (null waypoint in CharacterMove.ManualMove).
+        GameDisplay.DirectionChosen -= ProcessDirection;
     }
 
     [ContextMenu("SpawnNewRoom")]

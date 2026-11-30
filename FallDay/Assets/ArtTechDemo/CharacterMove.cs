@@ -209,6 +209,20 @@ public class CharacterMove : MonoBehaviour
 
         if (debugisOn) Debug.Log($"[Player] It seems I'm suppose to go {(ThreeDGameHandler.SwipeDirection)dir}");
         var posToGo = FetchWayPoint(dir);
+
+        if (posToGo == null)
+        {
+            // The list can be stale or empty; rescan the scene once before giving up.
+            InitializeWaypoints();
+            posToGo = FetchWayPoint(dir);
+        }
+
+        if (posToGo == null)
+        {
+            Debug.LogWarning($"[Player] No waypoint found for direction {dir} (waypoints known: {wayPointList.Count}). Ignoring the move.");
+            return;
+        }
+
         GoToNextWaypoint(posToGo);
         PlayerMovingTowardsUnLoadedRoom?.Invoke(posToGo);
         //ChangeSprite(dir);
