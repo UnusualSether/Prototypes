@@ -13,9 +13,14 @@ MonoBehaviour:
   m_Name: SLICEPoster
   m_EditorClassIdentifier: Assembly-CSharp::SecretAdvantageTrinket
   _trinket_name: SLICE Poster
-  _trinket_namePTBR: 
+  _trinket_namePTBR: "P\xF4ster SLICE"
   trinket_difficulty: 1
   _trinket_description: '"Heard the movie was based off true events."'
+  _trinket_effect_desc: At the beginning of every encounter, 2 enemys are randomly
+    chosen. One will be vulnerable to your attacks while the other will be more resistant.
+  _trinket_effect_desc_pt: "Ao in\xEDcio de todo combate, dois inimigos ser\xE3o
+    aleatoriamente escolhidos. Um ser\xE1 mais vuln\xE9ravel ao seus ataques, e o
+    outro mais resistente."
   _trinket_sprite:
   - {fileID: -328770090, guid: 24f55e67c45a6af47869f8bb524029da, type: 3}
   - {fileID: -736888120, guid: 24f55e67c45a6af47869f8bb524029da, type: 3}

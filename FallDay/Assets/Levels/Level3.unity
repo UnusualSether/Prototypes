@@ -177,7 +177,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 127173195}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16078494, y: 0.47017023, z: -0.08755874, w: 0.86337805}
+  m_LocalRotation: {x: 0.18738863, y: 0.46716917, z: -0.10202601, w: 0.858038}
   m_LocalPosition: {x: 0, y: 0.221, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -196,19 +196,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fc16ebeeda2f1e43bc69c1e24fe7ba2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EightWaySpriteView
-  directionalSprites:
-  - {fileID: -1673792648, guid: d2ebb430f9a731b4da544aa5eb2a1554, type: 3}
-  - {fileID: -1673792648, guid: d2ebb430f9a731b4da544aa5eb2a1554, type: 3}
-  - {fileID: -935531765, guid: 22873b447a6316c4ea759710c607dc7c, type: 3}
-  - {fileID: 552229298, guid: c8fa992e4c406894c9db610316291cbf, type: 3}
-  - {fileID: 2132856581, guid: 5774e04817ae57d408a9a89512c3d262, type: 3}
-  - {fileID: 552229298, guid: c8fa992e4c406894c9db610316291cbf, type: 3}
-  - {fileID: -1494957870, guid: 73286d11018d21840b1ff7ebedfe4590, type: 3}
-  - {fileID: 57809865, guid: db5d90f4f95263c4e92960c731ebbb1c, type: 3}
   animator: {fileID: 127173199}
   pathFolower: {fileID: 1088469945}
-  cameraTransform: {fileID: 1444338430}
   directionSource: {fileID: 27993027}
+  debug: 0
+  LockZombieAnimations: 0
 --- !u!212 &127173198
 SpriteRenderer:
   serializedVersion: 2
@@ -340,6 +332,7 @@ MonoBehaviour:
   cellHeightOverrite: 3
   gameHandler: {fileID: 2043720488}
   player: {fileID: 1088469939}
+  playerControl: {fileID: 0}
   debug: 1
 --- !u!1 &258183357
 GameObject:
@@ -1035,6 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60bac88d75bc8754aaebebb1d46a7ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIGameController
+  closeDelayMs: 250
 --- !u!114 &974282079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1106,7 +1100,7 @@ MonoBehaviour:
   charTransform: {fileID: 1088469944}
   speed: 5
   Grid_Generator: {fileID: 187929143}
-  PPathCtlr: {fileID: 1088469946}
+  PathCtlr: {fileID: 0}
   wayPointList: []
 --- !u!4 &1088469944
 Transform:
@@ -1152,6 +1146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 411318feeda01194399d822493703b38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPathControl
+  eightWayAnimationCTLR: {fileID: 0}
   pathFolower: {fileID: 1088469945}
 --- !u!4 &1090628604 stripped
 Transform:
@@ -2329,11 +2324,11 @@ PrefabInstance:
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: healedStatusPopupIcon
       value: 
-      objectReference: {fileID: 21300000, guid: e2831f4e84c622842a61874ac3aef37c, type: 3}
+      objectReference: {fileID: 21300000, guid: 11fe5bcc092d37a4998bf2bdac8a4da2, type: 3}
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: currencyStatusPopupIcon
       value: 
-      objectReference: {fileID: 21300000, guid: 31ecc55734017ce4a907e475759abd84, type: 3}
+      objectReference: {fileID: -844144571, guid: e048d6fbd0881d04491ed5fec69416a9, type: 3}
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: zombieProxies.Array.size
       value: 4
