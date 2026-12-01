@@ -56,5 +56,5 @@ MonoBehaviour:
   - {fileID: -655995240, guid: f26b6b19c877d7b4d887c50bad1ff4e3, type: 3}
   - {fileID: -1518692955, guid: f26b6b19c877d7b4d887c50bad1ff4e3, type: 3}
   - {fileID: 718875156, guid: f26b6b19c877d7b4d887c50bad1ff4e3, type: 3}
-  _acquired: 1
+  _acquired: 0
   _trinket_cost: 25
