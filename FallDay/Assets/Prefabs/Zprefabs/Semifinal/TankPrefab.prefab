@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6282126004088047692}
   - component: {fileID: 6655423332425676602}
   - component: {fileID: 2826085645402498124}
+  - component: {fileID: 1142160617688831206}
   m_Layer: 0
   m_Name: TankPrefab
   m_TagString: Untagged
@@ -52,6 +53,9 @@ MonoBehaviour:
   whileControl: 0
   state: 0
   minimum_attack_distance: 2
+  pushback_distance: 0.5
+  pushback_stun_duration: 2
+  path_retry_delay: 0.5
 --- !u!114 &2826085645402498124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,6 +70,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PathFolower
   speed: 0.4
   rotationSpeed: 0.5
+--- !u!114 &1142160617688831206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3666786984904150799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc453fe0701bd554cbd17b22fd61e484, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugShowObjectInEditor
+  showObjectInEditor: 1
+  SciseOfCube: 1
+  OuterColler: {r: 0, g: 0.5019608, b: 0.046051625, a: 0.5}
+  InnerColler: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &6047744330487578672
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,8 +114,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6047744330487578672}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1413934, y: 0.5204738, z: -0.0878713, w: 0.8374925}
-  m_LocalPosition: {x: -0.014080048, y: -0.59957, z: 0.48979998}
+  m_LocalRotation: {x: 0.12336133, y: 0.5374279, z: -0.07983755, w: 0.83040905}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -198,7 +218,7 @@ MonoBehaviour:
   pathFolower: {fileID: 2826085645402498124}
   directionSource: {fileID: 3211420373974358163}
   debug: 0
-  LockZombieAnimations: 0
+  LockAnimations: 0
 --- !u!114 &3019466180082594813
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using BetterSceneManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -146,12 +147,16 @@ public partial class GameHandler : MonoBehaviour
     #region EnableDisable
     void OnEnable()
     {
+
+        PlayerInstance.player_died += HandleDeath;
+
         ThreeDGameHandler.EncounterStarted += ActivateMinigame;
         ThreeDGameHandler.EncounterEnded += DeactivateMinigame;
         destroyZombie += _KillZombie;
         PlayerKilledAllZombies += GrantStoredReward;
         PlayerKilledAllZombies += GenerateNewRewardTrio;
         GameDisplay.RewardChosen += StoreChosenReward;
+        
 
         PlayerKilledAllZombies += LevelCheck;
         
@@ -166,7 +171,16 @@ public partial class GameHandler : MonoBehaviour
         PlayerKilledAllZombies -= GrantStoredReward;
         GameDisplay.RewardChosen -= StoreChosenReward;
         PlayerKilledAllZombies -= GenerateNewRewardTrio;
+        PlayerKilledAllZombies -= LevelCheck;
         ResetLists();
+
+        PlayerInstance.player_died -= HandleDeath;
+
+        UnPauseTime();
+
+        player.Dispose();
+
+        player = null;
     }   
     #endregion
 
@@ -264,6 +278,24 @@ public partial class GameHandler : MonoBehaviour
         Debug.Log("Calling Delegate");
         PlayerTookDamage?.Invoke(damage);
     }
+    #endregion
+
+    #region Player Death Handling
+    public void HandleDeath()
+    {
+        BetterSceneManager.LoadScene("MainMenu", AnimationType.Death);
+    }
+
+    public void PauseTime()
+    {
+        Time.timeScale = 0f;
+    }
+
+    public void UnPauseTime()
+    {
+        Time.timeScale = 1f;
+    }
+
     #endregion
 
 
@@ -413,7 +445,14 @@ public partial class GameHandler : MonoBehaviour
         {
             lineCanvas.generateVisualContent += OnDrawLines;
         }
-        currentEncounter = tutorial;
+        // The level scenes start in the Encounter state, so the starting room's tutorial encounter never goes
+        // through ActivateMinigame. Initialize it properly so the Tutorial asset's zombie count, spawn timer and
+        // SetParameters() are used (previously only currentEncounter was set, so enemyDefeatTarget stayed at its
+        // default of 1 and a QueuedEncounterData tutorial would crash on an empty queue).
+        if (tutorial != null)
+        {
+            InitializeEncounter(tutorial);
+        }
         
     }
 
@@ -552,16 +591,16 @@ public partial class GameHandler : MonoBehaviour
     public void ApplyDamage(int damage, Zombie zombieToDamage)
     {
         //zombieToDamage = zombieLookup[SelectedZombie];
-
-
-        int zombie_to_damage_org_hp = zombieToDamage.hp;
-
         if (zombieToDamage == null)
         {
             Debug.Log("Tried to damage invalid zombie, try again!");
             ApplyDamage(damage, zombieToAimAt());
             return;
         }
+
+
+        int zombie_to_damage_org_hp = zombieToDamage.hp;
+
 
         int damage_to_display = damage;
 
@@ -634,8 +673,16 @@ public partial class GameHandler : MonoBehaviour
     }
     public void ChangePrefrenceZombie(int newPreference)
     {
+        // Look the zombie up by id (not by list index) and ignore ids that no longer exist,
+        // instead of throwing ArgumentOutOfRange / picking the wrong zombie.
+        if (!zombieLookup.TryGetValue(newPreference, out Zombie preferredZombie))
+        {
+            if (debugisOn) Debug.LogWarning($"Tried to prefer zombie id {newPreference} but it no longer exists. Ignoring.");
+            return;
+        }
+
         preferenceZombie = newPreference;
-        ChangedPreferdZombie?.Invoke(ZombieList[preferenceZombie]);
+        ChangedPreferdZombie?.Invoke(preferredZombie);
         zombieToAimAt(); // call this to update the aim target after changing preference
     }
 
@@ -649,10 +696,11 @@ public partial class GameHandler : MonoBehaviour
         }
         if (preferenceZombie != nulledPreference)
         {
-            var foundZombie = zombieLookup[preferenceZombie];
-            if (foundZombie == null)
+            // TryGetValue: the indexer threw KeyNotFoundException for a stale id, so the fallback below never ran.
+            if (!zombieLookup.TryGetValue(preferenceZombie, out Zombie foundZombie) || foundZombie == null)
             {
                 Debug.Log("Preference zombie did not return a valid zombie! Auto aiming fail safe activating...");
+                preferenceZombie = nulledPreference;
                 ZombieAimChanged?.Invoke(ZombieList.First());
                 return ZombieList.First();
             }
@@ -904,52 +952,61 @@ public partial class GameHandler : MonoBehaviour
         selectedUIButtons.Clear();
         lineCanvas?.MarkDirtyRepaint();  
     }
-
+    // AI Change:
     public void RestockBullet()
     {
         if (!BulletsNeedStock())
-        {
             return;
-        }
 
+        List<int> emptyIndices = new List<int>();
         for (int i = 0; i < selectableBullets.Length; i++)
         {
             if (string.IsNullOrEmpty(selectableBullets[i]))
+                emptyIndices.Add(i);
+        }
+
+        int maxAttempts = 100;
+        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            foreach (int idx in emptyIndices)
             {
-                int maxAttempts = 100;
-                int attempts = 0;
-                string chosenBullet;
+                int randomBulletIndex = UnityEngine.Random.Range(0, bulletList.Length);
+                selectableBullets[idx] = bulletList[randomBulletIndex];
+            }
 
-                do
-                {
-                    int randomBulletIndex = UnityEngine.Random.Range(0, bulletList.Length);
-                    chosenBullet = bulletList[randomBulletIndex];
+            if (!InvalidBoard(selectableBullets))
+                return;
+        }
 
+        // Fallback garantido: se 100 tentativas não gerarem trio, força 3 balas iguais conectadas
+        ForceValidMatch(emptyIndices);
+    }
 
-                    if (selectableBullets.Length <= 0)
-                    {
-                        selectableBullets[i] = chosenBullet;
-                    }
+    private void ForceValidMatch(List<int> emptyIndices)
+    {
+        string chosenBullet = bulletList[UnityEngine.Random.Range(0, bulletList.Length)];
 
-                    string[] futureBoard = (string[])selectableBullets.Clone();
-                    futureBoard[i] = chosenBullet;
+        foreach (int startIdx in emptyIndices)
+        {
+            List<int> cluster = new List<int> { startIdx };
+            foreach (int n in FetchNeighbours(startIdx))
+            {
+                if (emptyIndices.Contains(n) && !cluster.Contains(n))
+                    cluster.Add(n);
 
-                    if (!InvalidBoard(futureBoard))
-                        break;
+                if (cluster.Count == 3)
+                    break;
+            }
 
-                    attempts++;
-                    if (attempts >= maxAttempts)
-                    {
-                        if (debugisOn) Debug.Log("Max attempts reached for restocking bullet.");
-                        break;
-                    }
-                }
-                while (true);
-
-                selectableBullets[i] = chosenBullet;
+            if (cluster.Count >= 3)
+            {
+                foreach (int idx in cluster)
+                    selectableBullets[idx] = chosenBullet;
+                return;
             }
         }
     }
+    /// / End Of AI Change
 
     public bool BulletsNeedStock()
     {
@@ -1012,15 +1069,15 @@ public partial class GameHandler : MonoBehaviour
 
         List<int> neighbours = new List<int>();
         int cols = 6;
-        int rows = 7;
+        int rows = 6;
 
         int row = index / cols;
         int col = index % cols;
 
-        int[] dr = { -1, -1, -1, 0, 0, 1, 1, 1, 0 };
-        int[] dc = { -1, 0, 1, -1, 1, -1, 0, 1, 0 };
+        int[] dr = { -1, -1, -1, 0, 0, 1, 1, 1};
+        int[] dc = { -1, 0, 1, -1, 1, -1, 0, 1};
 
-        for (int d = 0; d < 9; d++)
+        for (int d = 0; d < 8; d++)
         {
             int newRow = row + dr[d];
             int newCol = col + dc[d];

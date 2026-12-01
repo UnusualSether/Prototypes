@@ -132,7 +132,7 @@ MonoBehaviour:
   pathFolower: {fileID: 5795788025339709590}
   directionSource: {fileID: 2080573058052837902}
   debug: 0
-  LockZombieAnimations: 0
+  LockAnimations: 0
 --- !u!114 &1924104922400849838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +232,9 @@ MonoBehaviour:
   whileControl: 0
   state: 0
   minimum_attack_distance: 2
+  pushback_distance: 0.5
+  pushback_stun_duration: 2
+  path_retry_delay: 0.5
 --- !u!114 &5795788025339709590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,5 +263,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebugShowObjectInEditor
   showObjectInEditor: 1
   SciseOfCube: 0.77
-  OuterColler: {r: 0.84400004, g: 0.25320002, b: 0, a: 1}
+  OuterColler: {r: 0.84400004, g: 0.25320002, b: 0, a: 0.46666667}
   InnerColler: {r: 1, g: 0, b: 0, a: 1}

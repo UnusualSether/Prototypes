@@ -292,13 +292,29 @@ public partial class GameDisplay : MonoBehaviour
         }
     }
 
+    // Finds the display slot showing this zombie. If there is none (e.g. it spawned this frame and the
+    // displays haven't synced yet), sync once and look again.
+    private ZombieDisplay FindDisplayFor(Zombie zombie)
+    {
+        var display = occupiedZombieDisplay.FirstOrDefault(x => x.displayedZombie == zombie);
+
+        if (display == null)
+        {
+            HandleZombieDisplay();
+            display = occupiedZombieDisplay.FirstOrDefault(x => x.displayedZombie == zombie);
+        }
+
+        return display;
+    }
+
     public void ApplyZombieDamageNumber(int total_damage, Zombie damaged_zombie)
     {
-        var zombie_display = occupiedZombieDisplay.FirstOrDefault(x => x.displayedZombie == damaged_zombie);
+        var zombie_display = FindDisplayFor(damaged_zombie);
 
-        if (zombie_display == null)
+        if (zombie_display == null || zombie_display.zombie_damage_display_label == null)
         {
-            Debug.Log("Couldn't find zombie display!");
+            Debug.Log("Couldn't find zombie display or its label! Skipping the number.");
+            return;
         }
 
         zombie_display.zombie_damage_display_label.style.color = Color.red;
@@ -320,11 +336,12 @@ public partial class GameDisplay : MonoBehaviour
 
     public void ApplyZombieHealNumber(int total_healed, Zombie healed_zombie)
     {
-        var zombie_display = occupiedZombieDisplay.FirstOrDefault(x => x.displayedZombie == healed_zombie);
+        var zombie_display = FindDisplayFor(healed_zombie);
 
-        if (zombie_display == null)
+        if (zombie_display == null || zombie_display.zombie_damage_display_label == null)
         {
-            Debug.Log("Couldn't find zombie display!");
+            Debug.Log("Couldn't find zombie display or its label! Skipping the number.");
+            return;
         }
 
         zombie_display.zombie_damage_display_label.style.color = Color.green;
@@ -639,9 +656,11 @@ public partial class GameDisplay : MonoBehaviour
 
     //Find the available zombie spots
 
+    // Compares the zombies themselves, not just the count: a zombie dying and another spawning in the
+    // same frame keeps the count equal, which used to leave the new zombie without a display slot.
     private bool NumberOfZombiesHasChanged()
     {
-        return cachedZombies.Count != handler.ZombieList.Count;
+        return !cachedZombies.SequenceEqual(handler.ZombieList);
     }
 
     private void SelectZombie(PointerEnterEvent ev)
@@ -685,90 +704,89 @@ public partial class GameDisplay : MonoBehaviour
         }
     }
 
+    // Syncs the zombie display slots with handler.ZombieList by identity:
+    //  - frees the slot of every displayed zombie that is no longer in the list
+    //  - gives a free slot to every zombie in the list that doesn't have one
+    // (The old version handled one count change at a time. When a dead zombie had no slot it returned
+    // without updating cachedZombies, so the displays stayed out of sync for the rest of the encounter
+    // and new zombies never got slots -> NullReferenceException in ApplyZombieDamageNumber.)
     private void HandleZombieDisplay()
     {
-        //Handle new zombie coming in          <=======
-        if (cachedZombies.Count < handler.ZombieList.Count)
+        for (int i = occupiedZombieDisplay.Count - 1; i >= 0; i--)
         {
-            Zombie newZombie =
-                handler.ZombieList.Except(cachedZombies).First();
+            var display = occupiedZombieDisplay[i];
 
-            if (newZombie == null)
+            if (display.displayedZombie != null && handler.ZombieList.Contains(display.displayedZombie))
             {
-                Debug.Log("No new zombie found! Backing out.");
-                return;
+                continue;
             }
 
-            ZombieDisplay assignedDisplay =
-                zombieDisplayList.First();
-
-            if (assignedDisplay == null)
-            {
-                Debug.Log("Display not found! Backing out.");
-                return;
-            }
-             // add change animation controler of the 
-            assignedDisplay.displayedZombie = newZombie;
-            //Debug.Log($"Zombie Display {assignedDisplay.displayId} now contains zombie with ID {assignedDisplay.displayedZombie.id}");
-
-            VisualElement zombieDisplayElement = gameplay_doc_root.Query<VisualElement>().Where(e => e.name == $"ZombieSpot{assignedDisplay.displayId + 1}");
-
-            if (zombieDisplayElement == null)
-            {
-                Debug.Log("Failed to find corresponding zombie display, backing out...");
-                return;
-            }
-
-            zombieDisplayElement.AddToClassList("zombieSpotOccupied");
-
-            zombieDisplayList.Remove(assignedDisplay);
-            //StartZombieAnimation(assignedDisplay);
-            occupiedZombieDisplay.Add(assignedDisplay);
-
-            cachedZombies = new List<Zombie>(handler.ZombieList);
+            ReleaseZombieDisplay(display);
         }
 
-        //Handle Zombie Leaving
-        if (cachedZombies.Count > handler.ZombieList.Count)
+        foreach (var zombie in handler.ZombieList)
         {
-            var leavingZombie =
-                cachedZombies.Except(handler.ZombieList).First();
-
-            if (leavingZombie == null)
+            if (occupiedZombieDisplay.Any(d => d.displayedZombie == zombie))
             {
-                Debug.Log("Failed to find leaving zombie, backing out...");
-                return;
+                continue;
             }
 
-            ZombieDisplay assignedDisplay =
-                 occupiedZombieDisplay.FirstOrDefault(e => e.displayedZombie == leavingZombie);
-
-            if (assignedDisplay == null)
+            if (zombieDisplayList.Count == 0)
             {
-                Debug.Log("Failed to find the assigned display. Backing out.");
-                return;
+                Debug.LogWarning("No free zombie display slot for a new zombie.");
+                break;
             }
 
-            assignedDisplay.displayedZombie = null;
+            AssignZombieDisplay(zombie, zombieDisplayList.First());
+        }
 
-            VisualElement zombieDisplayElement = gameplay_doc_root.Query<VisualElement>().Where(e => e.name == $"ZombieSpot{assignedDisplay.displayId + 1}");
+        cachedZombies = new List<Zombie>(handler.ZombieList);
+    }
 
-            if (zombieDisplayElement == null)
-            {
-                Debug.Log("Failed to find corresponding zombie display, backing out...");
-                return;
-            }
+    private VisualElement FindZombieSpotElement(ZombieDisplay display)
+    {
+        return gameplay_doc_root.Query<VisualElement>().Where(e => e.name == $"ZombieSpot{display.displayId + 1}");
+    }
 
+    private void AssignZombieDisplay(Zombie zombie, ZombieDisplay display)
+    {
+        display.displayedZombie = zombie;
+
+        VisualElement zombieDisplayElement = FindZombieSpotElement(display);
+
+        if (zombieDisplayElement != null)
+        {
+            zombieDisplayElement.AddToClassList("zombieSpotOccupied");
+        }
+        else
+        {
+            Debug.Log("Failed to find corresponding zombie display element.");
+        }
+
+        zombieDisplayList.Remove(display);
+        //StartZombieAnimation(display);
+        occupiedZombieDisplay.Add(display);
+    }
+
+    private void ReleaseZombieDisplay(ZombieDisplay display)
+    {
+        display.displayedZombie = null;
+
+        VisualElement zombieDisplayElement = FindZombieSpotElement(display);
+
+        if (zombieDisplayElement != null)
+        {
             zombieDisplayElement.RemoveFromClassList("zombieSpotOccupied");
             zombieDisplayElement.RemoveFromClassList("warning");
-
-            zombieDisplayList.Add(assignedDisplay);
-            //StopZombieAnimation(assignedDisplay);
-            occupiedZombieDisplay.Remove(assignedDisplay);
-
-
-            cachedZombies = new List<Zombie>(handler.ZombieList);
         }
+        else
+        {
+            Debug.Log("Failed to find corresponding zombie display element.");
+        }
+
+        occupiedZombieDisplay.Remove(display);
+        //StopZombieAnimation(display);
+        zombieDisplayList.Add(display);
     }
 
     void ShakeZombieVisual(Zombie zombie)

@@ -12,10 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6ac8083074c9534683ad679edef3a07, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  number_of_rooms_to_complete: 2
+  number_of_rooms_to_complete: 3
   level_scene: Level3
-  next_level: {fileID: 0}
-  possible_rewards: []
+  next_level: {fileID: 11400000, guid: 21e386d1ef789fd469f11888feb34f04, type: 2}
+  possible_rewards:
+  - {fileID: 11400000, guid: 1859cc4f9b7903f46989ce791ec1060a, type: 2}
+  - {fileID: 11400000, guid: 6f7af05ace959b444a8c55e391b2a80d, type: 2}
   difficulty: {fileID: 0}
-  possible_rooms: []
-  possible_encounters: []
+  possible_rooms:
+  - {fileID: 11400000, guid: ffd16ded9ad23314c8bf9608acd048ad, type: 2}
+  - {fileID: 11400000, guid: cf3e2e03c7e978e45ae1d90390e5661c, type: 2}
+  - {fileID: 11400000, guid: 7041d572ce788764d8695f911d46fe49, type: 2}
+  - {fileID: 11400000, guid: ba08e24ed045db24cb8e93f6902fdbb4, type: 2}
+  possible_encounters:
+  - {fileID: 11400000, guid: 3730aa9501d93494d86376e1da46e9e4, type: 2}
+  - {fileID: 11400000, guid: 5f01e602bbf13774a998fe9d6e7a2cac, type: 2}
