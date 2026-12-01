@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756444ba409216b4d8a5624c29154980, type: 3}
+  m_Name: SequenceSfxMap
+  m_EditorClassIdentifier: Assembly-CSharp::SequenceSfxMap
+  itemSelect:
+  - id: goodBullet
+    clips:
+    - {fileID: 8300000, guid: 0748b726e13e1964f8d66a39e26ae884, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: shitBullet
+    clips:
+    - {fileID: 8300000, guid: c4cdc3a9f184d42449c5f0f03051b489, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: epicBullet
+    clips:
+    - {fileID: 8300000, guid: 770a16ed66b6775408fc0d2f61b397c7, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: 'healingBullet '
+    clips:
+    - {fileID: 8300000, guid: 0748b726e13e1964f8d66a39e26ae884, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: escapeBullet
+    clips:
+    - {fileID: 8300000, guid: 0e56544bd8c3d9a429acde1cef46fcfe, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  itemFallback:
+    id: fallback
+    clips:
+    - {fileID: 8300000, guid: 0e56544bd8c3d9a429acde1cef46fcfe, type: 3}
+    volume: 0.7
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  completeDefault:
+    id: complete
+    clips:
+    - {fileID: 8300000, guid: 254b6dc4bc246f640b581bb2caafd3e5, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  completeByContext:
+  - id: escapeBullet
+    clips:
+    - {fileID: 8300000, guid: 618f50b1f8dc78e44a75fb6df833456a, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: healingBullet
+    clips:
+    - {fileID: 8300000, guid: af38bc7331fd9594ea2e13ec245458e9, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  replaceLegacyConnectSound: 1
+  replaceLegacyCompleteSound: 1

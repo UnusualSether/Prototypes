@@ -7,10 +7,15 @@ using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
-     
+
     public static AudioManager Instance { get; private set; }
     public static MusicPlaylist CurrentPlaylist => Instance != null ? Instance.currentPlaylist : null;
     public static AudioMixerGroup SfxGroup => Instance != null ? Instance.sfxGroup : null;
+
+    // MODIFICADO (SequenceSfx): flags controladas pelo SequenceSfxPlayer.
+    // Quando o mapa de sequência assume os sons de conexão/conclusão, os sons antigos (linkClick / shootSucess) ficam desligados.
+    public static bool LegacyConnectSfxEnabled = true;
+    public static bool LegacyCompleteSfxEnabled = true;
 
     // ===================== PARTE ANTIGA (codigo antigo) =====================
 
@@ -76,7 +81,7 @@ public class AudioManager : MonoBehaviour
 
     void Awake()
     {
-        
+
         if (Instance == null)
         {
             Instance = this;
@@ -84,7 +89,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            
+
             Destroy(gameObject);
             return;
         }
@@ -95,17 +100,17 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-        
+
         if (Instance == this)
         {
             HookGameHandler();
-            ApplyMixer(); 
+            ApplyMixer();
         }
     }
 
     void OnEnable()
     {
-        
+
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -117,13 +122,13 @@ public class AudioManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (Instance != this) return; 
+        if (Instance != this) return;
         HookGameHandler();
     }
 
     private void HookGameHandler()
     {
-        
+
         DesinscreverEventos();
 
 
@@ -160,18 +165,23 @@ public class AudioManager : MonoBehaviour
     }
 
     // ==================== PARTE ANTIGA (codigo antigo(sons dos eventos)) ====================
-    
+
 
     private void TocarTickConexao()
     {
+        // MODIFICADO (SequenceSfx): se o mapa de sequência assumiu o som de conexão, não toca o linkClick antigo (evita som duplo)
+        if (!LegacyConnectSfxEnabled) return;
 
         sfxSource.pitch = Random.Range(0.95f, 1.05f);
         sfxSource.PlayOneShot(linkClick, GameAudioSettings.SfxGain);
-        
+
     }
 
-    private void TocarSucessoLigacao(int dano) 
+    private void TocarSucessoLigacao(int dano)
     {
+        // MODIFICADO (SequenceSfx): se o mapa de sequência assumiu o som de conclusão, não toca o shootSucess antigo (evita som duplo)
+        if (!LegacyCompleteSfxEnabled) return;
+
         sfxSource.pitch = 1f;
         sfxSource.PlayOneShot(shootSucess, GameAudioSettings.SfxGain);
     }
@@ -186,7 +196,7 @@ public class AudioManager : MonoBehaviour
 
     private void InitNewAudio()
     {
-        
+
         if (sfxSource == null)
         {
             sfxSource = gameObject.AddComponent<AudioSource>();
@@ -237,7 +247,7 @@ public class AudioManager : MonoBehaviour
 
         GameAudioSettings.MixerMode = true;
 
-        
+
         if (sfxSource != null && sfxSource.outputAudioMixerGroup == null)
             sfxSource.outputAudioMixerGroup = sfxGroup;
 
@@ -245,7 +255,7 @@ public class AudioManager : MonoBehaviour
         ApplyMixer();
     }
 
-    
+
     private void ApplyMixer()
     {
         if (mixer == null) return;
@@ -278,6 +288,14 @@ public class AudioManager : MonoBehaviour
         if (Instance != null) Instance.PlaySfx(id, volumeScale, position);
     }
 
+    // MODIFICADO (SequenceSfx): toca uma SfxEntry direto (usada pelo SequenceSfxPlayer), com o mesmo pool, cooldown e volume de SFX.
+    // cooldownKey identifica o som para o cooldown (padrão: o id da entrada).
+    public static void PlayEntry(SfxEntry entry, string cooldownKey = null, float volumeScale = 1f)
+    {
+        if (Instance == null || entry == null) return;
+        Instance.PlaySfxEntry(cooldownKey ?? entry.id ?? "", entry, volumeScale, null);
+    }
+
     #endregion
 
     #region Música
@@ -299,7 +317,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        if (playlist == currentPlaylist && !restart) return; 
+        if (playlist == currentPlaylist && !restart) return;
 
         currentPlaylist = playlist;
         trackIndex = -1;
@@ -322,7 +340,7 @@ public class AudioManager : MonoBehaviour
         var src = musicSources[to];
         src.Stop();
         src.clip = clip;
-        src.loop = currentPlaylist.tracks.Count == 1; 
+        src.loop = currentPlaylist.tracks.Count == 1;
         musicBase[to] = currentPlaylist.volume;
         musicFade[to] = 0f;
         src.Play();
@@ -352,7 +370,7 @@ public class AudioManager : MonoBehaviour
         return tracks[trackIndex];
     }
 
-   
+
     private void TryAdvanceTrack()
     {
         if (currentPlaylist == null || !Application.isFocused || AudioListener.pause) return;
@@ -428,7 +446,15 @@ public class AudioManager : MonoBehaviour
             Debug.LogWarning($"[Audio] SFX não encontrado: '{id}'");
             return;
         }
-        if (entry.clips == null || entry.clips.Length == 0) return;
+
+        // MODIFICADO (SequenceSfx): a parte que toca o som foi separada em PlaySfxEntry, para também ser usada por PlayEntry
+        PlaySfxEntry(id, entry, volumeScale, position);
+    }
+
+    // MODIFICADO (SequenceSfx): trecho que estava dentro de PlaySfx (cooldown, pool, pitch, volume e posição)
+    private void PlaySfxEntry(string id, SfxEntry entry, float volumeScale, Vector3? position)
+    {
+        if (entry == null || entry.clips == null || entry.clips.Length == 0) return;
 
         float now = Time.unscaledTime;
         if (sfxLastPlayed.TryGetValue(id, out float last) && now - last < entry.cooldown) return;
@@ -466,7 +492,7 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        
+
         var s = sfxPool[sfxNext];
         sfxNext = (sfxNext + 1) % sfxPool.Length;
         return s;
