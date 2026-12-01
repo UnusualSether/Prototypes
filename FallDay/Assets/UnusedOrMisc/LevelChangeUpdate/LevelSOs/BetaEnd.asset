@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BetaEnd
   m_EditorClassIdentifier: Assembly-CSharp::Level
   number_of_rooms_to_complete: 0
-  level_scene: 
+  level_scene: BetaEnd
   next_level: {fileID: 11400000}
   possible_rewards: []
   difficulty: {fileID: 0}

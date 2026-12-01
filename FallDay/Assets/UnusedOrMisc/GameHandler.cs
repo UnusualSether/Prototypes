@@ -1,3 +1,4 @@
+using BetterSceneManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -146,12 +147,16 @@ public partial class GameHandler : MonoBehaviour
     #region EnableDisable
     void OnEnable()
     {
+
+        PlayerInstance.player_died += HandleDeath;
+
         ThreeDGameHandler.EncounterStarted += ActivateMinigame;
         ThreeDGameHandler.EncounterEnded += DeactivateMinigame;
         destroyZombie += _KillZombie;
         PlayerKilledAllZombies += GrantStoredReward;
         PlayerKilledAllZombies += GenerateNewRewardTrio;
         GameDisplay.RewardChosen += StoreChosenReward;
+        
 
         PlayerKilledAllZombies += LevelCheck;
         
@@ -168,6 +173,14 @@ public partial class GameHandler : MonoBehaviour
         PlayerKilledAllZombies -= GenerateNewRewardTrio;
         PlayerKilledAllZombies -= LevelCheck;
         ResetLists();
+
+        PlayerInstance.player_died -= HandleDeath;
+
+        UnPauseTime();
+
+        player.Dispose();
+
+        player = null;
     }   
     #endregion
 
@@ -265,6 +278,24 @@ public partial class GameHandler : MonoBehaviour
         Debug.Log("Calling Delegate");
         PlayerTookDamage?.Invoke(damage);
     }
+    #endregion
+
+    #region Player Death Handling
+    public void HandleDeath()
+    {
+        BetterSceneManager.LoadScene("MainMenu", AnimationType.Death);
+    }
+
+    public void PauseTime()
+    {
+        Time.timeScale = 0f;
+    }
+
+    public void UnPauseTime()
+    {
+        Time.timeScale = 1f;
+    }
+
     #endregion
 
 
@@ -414,7 +445,14 @@ public partial class GameHandler : MonoBehaviour
         {
             lineCanvas.generateVisualContent += OnDrawLines;
         }
-        currentEncounter = tutorial;
+        // The level scenes start in the Encounter state, so the starting room's tutorial encounter never goes
+        // through ActivateMinigame. Initialize it properly so the Tutorial asset's zombie count, spawn timer and
+        // SetParameters() are used (previously only currentEncounter was set, so enemyDefeatTarget stayed at its
+        // default of 1 and a QueuedEncounterData tutorial would crash on an empty queue).
+        if (tutorial != null)
+        {
+            InitializeEncounter(tutorial);
+        }
         
     }
 
@@ -635,8 +673,16 @@ public partial class GameHandler : MonoBehaviour
     }
     public void ChangePrefrenceZombie(int newPreference)
     {
+        // Look the zombie up by id (not by list index) and ignore ids that no longer exist,
+        // instead of throwing ArgumentOutOfRange / picking the wrong zombie.
+        if (!zombieLookup.TryGetValue(newPreference, out Zombie preferredZombie))
+        {
+            if (debugisOn) Debug.LogWarning($"Tried to prefer zombie id {newPreference} but it no longer exists. Ignoring.");
+            return;
+        }
+
         preferenceZombie = newPreference;
-        ChangedPreferdZombie?.Invoke(ZombieList[preferenceZombie]);
+        ChangedPreferdZombie?.Invoke(preferredZombie);
         zombieToAimAt(); // call this to update the aim target after changing preference
     }
 
@@ -650,10 +696,11 @@ public partial class GameHandler : MonoBehaviour
         }
         if (preferenceZombie != nulledPreference)
         {
-            var foundZombie = zombieLookup[preferenceZombie];
-            if (foundZombie == null)
+            // TryGetValue: the indexer threw KeyNotFoundException for a stale id, so the fallback below never ran.
+            if (!zombieLookup.TryGetValue(preferenceZombie, out Zombie foundZombie) || foundZombie == null)
             {
                 Debug.Log("Preference zombie did not return a valid zombie! Auto aiming fail safe activating...");
+                preferenceZombie = nulledPreference;
                 ZombieAimChanged?.Invoke(ZombieList.First());
                 return ZombieList.First();
             }

@@ -46,24 +46,36 @@ public class PathFolower : MonoBehaviour
     {
         if (isThereTarget)
         {
-            path = grid.pathfinding.FindPath(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); // 
-            if (ReducePathOveride > 0)
-            {
-                path.RemoveAt(path.Count - ReducePathOveride);
-            }
+            path = grid.pathfinding.FindPath(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); //
+            TrimPathEnd();
         }
         else {Debug.LogError($"[{gameObject.name}]Folower SetUp Incomplete"); }
+    }
+
+    // Removes the node(s) at the end of the path so the object stops short of the target (ReducePathOveride).
+    // Pathfinding returns null when no path exists, and a 1-node path when the object is already in the
+    // target cell. Trimming those used to throw (null / RemoveAt(-1)) or leave an empty path, which froze
+    // the object in place. Now a null path is left for canWalk() to report, and a path is never trimmed to empty.
+    private void TrimPathEnd()
+    {
+        if (path == null)
+        {
+            if (debug) Debug.LogWarning($"[{gameObject.name}]No path found to target");
+            return;
+        }
+
+        if (ReducePathOveride > 0 && path.Count > ReducePathOveride)
+        {
+            path.RemoveAt(path.Count - ReducePathOveride);
+        }
     }
 
     public void FindPath(Vector3 a, Vector3 b)
     {
         if (isThereTarget)
         {
-            path = grid.pathfinding.FindPath(a, b); // 
-            if (ReducePathOveride > 0)
-            {
-                path.RemoveAt(path.Count - ReducePathOveride);
-            }
+            path = grid.pathfinding.FindPath(a, b); //
+            TrimPathEnd();
         }
         else { Debug.LogError($"[{gameObject.name}]Folower SetUp Incomplete"); }
     }
@@ -86,7 +98,9 @@ public class PathFolower : MonoBehaviour
     /// </summary>
     // Emrgency check to see if the object is close enough to the start position of the path,
     // and if not, it will attempt to find a new path.
-    public void canWalk()
+    // Returns true if the walk was started or the end of the path was already reached (AfterWalkCall fired),
+    // false if nothing happened (no path, empty path, or too far from the path start) so the caller can recover.
+    public bool canWalk()
     {
         if (isThereTarget && targetPosition != Vector3.negativeInfinity)
         {
@@ -101,7 +115,7 @@ public class PathFolower : MonoBehaviour
                     {
                         if(debug) {Debug.Log($"[{gameObject.name}]Has gotten Close to the end of the path");}
                         AfeterpathCall();
-                        return;
+                        return true;
                     }
 
                     Vector3 a = new Vector3 (gameObject.transform.position.x, 0, gameObject.transform.position.z); // Pos atual
@@ -112,6 +126,7 @@ public class PathFolower : MonoBehaviour
                         //start walk
                         if (debug) {Debug.Log($"[{gameObject.name}]Starting Walk Coroutine if is {(a - b).magnitude < 1f}");}
                         WalkPath();
+                        return true;
                     }
                     else
                     {
@@ -120,6 +135,7 @@ public class PathFolower : MonoBehaviour
                 }
             }
         }
+        return false;
     }
 
     public void aimIntoPosition(Vector3 target, Action startCall = null, Action endCall = null) //Player Turning Function (Used By PlayerControl)

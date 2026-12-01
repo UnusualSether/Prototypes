@@ -54,35 +54,88 @@ public class Enemy3dBehaviour : MonoBehaviour
     }
     public void startWalk() // This method is called by the 3DzombieGenerator when the zombie is spawned and is ready to start moving towards the player
     {
+        // Stop first: stopping after canWalk() would kill the attack coroutine if the zombie spawned already at the end of its path.
+        StopAllCoroutines();
+
         if (activationGate)
         {
-            pathFolower.FindPath();
-            pathFolower.canWalk();
+            RemakePath();
         }
-
-        StopAllCoroutines();
     }
 
+    [Header("Pushback (Escape Bullet)")]
+    [Tooltip("How far (world units) the zombie is pushed away from the player. Stops early at an obstacle or the grid edge.")]
+    public float pushback_distance = 2f;
+    public float pushback_stun_duration = 2f;
+
+    // Pushes the zombie straight away from the player along the dominant axis (x or z), cell by cell on the
+    // pathfinding grid. It stops before the first unwalkable cell or the grid edge, so the zombie always lands
+    // on a walkable cell it can path back from.
+    // (Previously it added position.x/2 or position.z/2, which depends on where the zombie is relative to the
+    // WORLD ORIGIN: the direction and distance were arbitrary and could put the zombie inside walls or off the grid.)
     public void Pushback3DSpace()
     {
-        Vector3 player_pos = player.transform.position;
-
-        Vector3 diff = player_pos - this.transform.position; diff.Normalize();
-
-        if (Mathf.Abs(diff.x) > Mathf.Abs(diff.z))
-        {
-            transform.position = new Vector3(transform.position.x + (transform.position.x / 2),transform.position.y, transform.position.z);
-        }
-
-        if (Mathf.Abs(diff.z) > Mathf.Abs(diff.x))
-        {
-            transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + (transform.position.z / 2));
-        }
-
-        Debug.Log("Stopped coroutine");
         StopAllCoroutines();
         pathFolower.StopWalk();
-        StartCoroutine(Stun(2));
+
+        Grid_ grid = pathFolower.grid;
+
+        if (grid != null)
+        {
+            Vector3 away_from_player = transform.position - player.transform.position;
+
+            int step_x = 0;
+            int step_z = 0;
+
+            if (Mathf.Abs(away_from_player.x) >= Mathf.Abs(away_from_player.z))
+            {
+                step_x = away_from_player.x >= 0 ? 1 : -1;
+            }
+            else
+            {
+                step_z = away_from_player.z >= 0 ? 1 : -1;
+            }
+
+            float cell_size = grid.CellWorldPosition(1, 0, 0).x - grid.CellWorldPosition(0, 0, 0).x;
+            float half_cell = cell_size * 0.5f;
+
+            // Zombies stand on cell corners (CellWorldPosition), so offset by half a cell to round to the nearest one.
+            grid.GetXYZ(transform.position + new Vector3(half_cell, 0, half_cell), out int cell_x, out _, out int cell_z);
+            grid.returnWidthLenghHeight(out int width, out _, out int length);
+
+            cell_x = Mathf.Clamp(cell_x, 0, width - 1);
+            cell_z = Mathf.Clamp(cell_z, 0, length - 1);
+
+            int cells_to_push = Mathf.Max(0, Mathf.RoundToInt(pushback_distance / cell_size));
+
+            for (int i = 0; i < cells_to_push; i++)
+            {
+                int next_x = cell_x + step_x;
+                int next_z = cell_z + step_z;
+
+                if (next_x < 0 || next_z < 0 || next_x >= width || next_z >= length)
+                {
+                    break;
+                }
+
+                if (!grid.ReturnCell(next_x, 0, next_z).walkable)
+                {
+                    break;
+                }
+
+                cell_x = next_x;
+                cell_z = next_z;
+            }
+
+            transform.position = grid.CellWorldPosition(cell_x, 0, cell_z);
+        }
+        else
+        {
+            Debug.LogWarning($"{gameObject.name} Enemy3DBehaviour : Pushback3DSpace has no grid, zombie was only stunned.");
+        }
+
+        if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : Pushed back to {transform.position}");
+        StartCoroutine(Stun(pushback_stun_duration));
     }
 
 
@@ -98,11 +151,28 @@ public class Enemy3dBehaviour : MonoBehaviour
 
     }
 
+    public float path_retry_delay = 0.5f;
+
     public void RemakePath()
     {
         pathFolower.FindPath();
 
-        pathFolower.canWalk();
+        if (pathFolower.canWalk())
+        {
+            return;
+        }
+
+        // No walk started and the end wasn't reached (no path / empty path / too far from path start).
+        // Previously the zombie just stood there forever; retry instead so it recovers once a path exists.
+        if (debug) Debug.LogWarning($"{gameObject.name} Enemy3DBehaviour : Could not start a path, retrying in {path_retry_delay}s.");
+        StartCoroutine(RetryPath(path_retry_delay));
+    }
+
+    private IEnumerator RetryPath(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        RemakePath();
     }
     
     public void afterWalk()// To Add functions and other events justt in case
@@ -130,27 +200,23 @@ public class Enemy3dBehaviour : MonoBehaviour
         }
     }
 
+    // Flat (x/z) distance to the player, ignoring height.
+    // (Previously it compared the signed x and z differences with &&, so it returned true whenever EITHER
+    // difference was <= minimum_attack_distance, including any negative one: a zombie on the far side of the
+    // player, or level with it on one axis but far away on the other, counted as "in range".)
     public bool IsPlayerInAttackRange()
     {
-        Vector3 player_pos = player.transform.position;
-        Vector3 diff = player_pos - this.transform.position;
+        Vector3 diff = player.transform.position - this.transform.position;
+        diff.y = 0f;
 
-        if (diff.x > minimum_attack_distance && diff.z > minimum_attack_distance)
-        {
-            return false;
-        }
-
-        else
-        {
-            return true;
-        }
+        return diff.magnitude <= minimum_attack_distance;
     }
 
     private IEnumerator DamegePlayerCorutine()
     {
 
         while(state == ZombieState.Attacking)
-        { 
+        {
             if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : DamegePlayerCorutine started attack coroutine whileLoop.");
             yield return new WaitForSeconds(zombie.enemyData.DamegeTimer);
 
@@ -158,6 +224,15 @@ public class Enemy3dBehaviour : MonoBehaviour
             {
                 eightWayAnimationCTLR.Attack();
                 zombie.DealDamage();
+            }
+            else
+            {
+                // Out of reach: go back to chasing the player's current position instead of idling in the attack state.
+                if (debug) Debug.Log($"{gameObject.name} Enemy3DBehaviour : Player out of attack range, approaching again.");
+                state = ZombieState.Approaching;
+                pathFolower.setNewTarget(player.transform.position);
+                RemakePath();
+                yield break;
             }
         }
     }
