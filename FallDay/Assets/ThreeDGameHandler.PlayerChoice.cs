@@ -96,6 +96,10 @@ public partial class ThreeDGameHandler //PlayerChoice Partial Class That Contain
 
     void ProcessDirection(SwipeDirection detected)
     {
+
+    
+
+
         switch (detected)
         {
             case SwipeDirection.Up:

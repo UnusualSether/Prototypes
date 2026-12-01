@@ -94,7 +94,12 @@ public partial class ThreeDGameHandler : MonoBehaviour
     void OnEnable() 
     { 
         //Room Culling Events
+        //CharacterMove.PlayerMoved += CullOldRooms; 
+        //CharacterMove.PlayerMoved += CullRoomList; 
         CharacterMove.PlayerMovingTowardsUnLoadedRoom += PlayerMovingTowardsNewRoom; 
+        //CharacterMove.PlayerWillClearList += DestroyUnusedRooms; 
+        //CharacterMove.PlayerHasReachedNextPoint += ClearPreviousRoomCache;
+        //CharacterMove.PlayerHasReachedNextPoint += PlayerHasReachedNewRoom;
         //On Rails Events
         handler.PlayerKilledAllZombies += EncounterEnd;
         //Player Events
@@ -102,6 +107,7 @@ public partial class ThreeDGameHandler : MonoBehaviour
         CharacterMove.PlayerHasReachedNextPoint += EndRails;
         //Player Choice Events
         PlayerMadeDecision += EndPlayerChoice;
+        //PlayerSwipedOnChoice += CatchDirection;
         CharacterMove.PlayerHasReachedNextPoint += DeGatePlayerChoice;
         GameDisplay.DirectionChosen += ProcessDirection;
         gridGenerator.setRoomIndexer(StartingRoomSpawnPoints);
@@ -110,19 +116,20 @@ public partial class ThreeDGameHandler : MonoBehaviour
     void OnDisable() 
     {
         //Room Culling Events
+        //CharacterMove.PlayerMoved -= CullOldRooms;
         CharacterMove.PlayerMovingTowardsUnLoadedRoom -= PlayerMovingTowardsNewRoom;
-
+        //CharacterMove.PlayerWillClearList -= DestroyUnusedRooms;
+        //CharacterMove.PlayerHasReachedNextPoint -= ClearPreviousRoomCache;
+        //CharacterMove.PlayerHasReachedNextPoint -= PlayerHasReachedNewRoom;
         //On Rails Events
         handler.PlayerKilledAllZombies -= EncounterEnd;
         CharacterMove.PlayerHasReachedNextPoint -= PlayerToEncounterGate;
-        
         //Player Events
         CharacterMove.PlayerHasReachedNextPoint -= EndRails;
-        
         //Player Choice Events
         PlayerMadeDecision -= EndPlayerChoice;
+        //PlayerSwipedOnChoice -= CatchDirection;
         CharacterMove.PlayerHasReachedNextPoint -= DeGatePlayerChoice;
-        GameDisplay.DirectionChosen -= ProcessDirection;
     }
 
     [ContextMenu("SpawnNewRoom")]
