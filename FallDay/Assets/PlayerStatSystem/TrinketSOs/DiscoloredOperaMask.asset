@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: DiscoloredOperaMask
   m_EditorClassIdentifier: Assembly-CSharp::StalkerTrinket
   _trinket_name: Discolored Mask
-  _trinket_namePTBR: 
+  _trinket_namePTBR: "M\xE1scara Branca"
+  trinket_difficulty: 0
   _trinket_description: For all your stalking needs.
+  _trinket_effect_desc: Instead of dealing damage to far enemies, mark them. Marked
+    enemies take 1.5x more damage.
+  _trinket_effect_desc_pt: Ao invez de dar dano em inimigos longes, marque-os. Inimigo
+    marcados tomam 1.5x mais dano.
   _trinket_sprite:
   - {fileID: -859730689, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
   - {fileID: -1318377883, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
@@ -51,18 +56,20 @@ MonoBehaviour:
   - {fileID: 1043296821, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
   - {fileID: 163975673, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
   - {fileID: -481343280, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
-  _acquired: 1
-  _trinket_cost: 0
+  _acquired: 0
+  _trinket_cost: 45
   stalked_list:
   - id: 0
     hp: 38
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 3
     currentDisplay: 0
   - id: 0
@@ -70,10 +77,12 @@ MonoBehaviour:
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 3
     currentDisplay: 0
   - id: 0
@@ -81,10 +90,12 @@ MonoBehaviour:
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 2
     currentDisplay: 0
   - id: 0
@@ -92,10 +103,12 @@ MonoBehaviour:
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 3
     currentDisplay: 0
   - id: 0
@@ -103,10 +116,12 @@ MonoBehaviour:
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 1
     currentDisplay: 0
   - id: 0
@@ -114,10 +129,12 @@ MonoBehaviour:
     PhaseTimer: 5
     Diff: 0
     EnemyType: Shambler
+    zombie_3d_space: {fileID: 0}
     difficulty: 0
     damage: 2
     debugisOn: 0
     handler: {fileID: 0}
+    effects: []
     phase: 2
     currentDisplay: 0
   stalked_damage_bonus: 3

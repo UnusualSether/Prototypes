@@ -199,6 +199,8 @@ MonoBehaviour:
   animator: {fileID: 127173199}
   pathFolower: {fileID: 1088469945}
   directionSource: {fileID: 27993027}
+  debug: 0
+  LockZombieAnimations: 0
 --- !u!212 &127173198
 SpriteRenderer:
   serializedVersion: 2
@@ -2166,11 +2168,11 @@ PrefabInstance:
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: healedStatusPopupIcon
       value: 
-      objectReference: {fileID: 21300000, guid: e2831f4e84c622842a61874ac3aef37c, type: 3}
+      objectReference: {fileID: 21300000, guid: 11fe5bcc092d37a4998bf2bdac8a4da2, type: 3}
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: currencyStatusPopupIcon
       value: 
-      objectReference: {fileID: 21300000, guid: 31ecc55734017ce4a907e475759abd84, type: 3}
+      objectReference: {fileID: -844144571, guid: e048d6fbd0881d04491ed5fec69416a9, type: 3}
     - target: {fileID: 1693320727209301483, guid: eaaffc07808ebaf4fae8b342b82799c9, type: 3}
       propertyPath: zombieProxies.Array.size
       value: 4

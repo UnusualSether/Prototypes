@@ -1045,9 +1045,41 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 636411805}
+    - target: {fileID: 7380105273469391011, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -851234872, guid: 84ff563291b03f048adbfde3211c6b8c, type: 3}
+    - target: {fileID: 7380105273469391011, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7380105273469391011, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7380105273469391011, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8518006226710788415, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
       propertyPath: m_Name
       value: GeneralAnimator
+      objectReference: {fileID: 0}
+    - target: {fileID: 9019551162808132670, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 870228728, guid: 8e404fbd918296f4fb5815824ed19078, type: 3}
+    - target: {fileID: 9019551162808132670, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9019551162808132670, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9019551162808132670, guid: a92f5ceaea6bcde4fbe3b9c6acd4ac5c, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

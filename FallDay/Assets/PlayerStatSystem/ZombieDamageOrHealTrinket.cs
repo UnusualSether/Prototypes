@@ -4,9 +4,9 @@ using UnityEngine;
 public class DamageOrHealZombieEffectTrinket: ZombieEffectCarryingTrinket, IZombieModifyingTrinket
 {
 
-    public DamageOrHealZombieEffectTrinket()
+    public override ZombieEffect CreateEffect()
     {
-        effect = new TakeDamageAndHealZombieEffect();
+        return new TakeDamageAndHealZombieEffect();
     }
 
 }

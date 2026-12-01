@@ -1,5 +1,6 @@
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using BetterSceneManagement;
 
 /// <summary>Janela de seleção de nível e início do jogo.</summary>
 public class LevelPanel : UIPanel
@@ -32,7 +33,7 @@ public class LevelPanel : UIPanel
     private void OnReturn(ClickEvent evt) => Hide();
 
     // Adicionar suporte a múltiplos níveis futuramente
-    private void OnLevel1(ClickEvent evt) => SceneManager.LoadScene(_sceneName);
+    private void OnLevel1(ClickEvent evt) => BetterSceneManager.LoadScene(_sceneName, AnimationType.Door);
 
     public override void Dispose()
     {

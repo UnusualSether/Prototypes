@@ -178,8 +178,31 @@ public class Grid_Generator : MonoBehaviour
 
     public void zombieDeath(Zombie zombie)
     {
-        ThreeD_Zombie[zombie].GetComponent<Enemy3dBehaviour>().callerDestroy(zombie);
+        // TryGetValue: the indexer threw KeyNotFoundException when the zombie had no 3D object
+        // (e.g. it was killed before/without generateEnemy running), which also stopped every
+        // ZombieKilled listener after this one from running.
+        if (!ThreeD_Zombie.TryGetValue(zombie, out GameObject zombieObject))
+        {
+            if (debug) Debug.LogWarning($"Grid_Generator : zombieDeath found no 3D object for zombie {zombie?.id}.");
+            return;
+        }
+
         ThreeD_Zombie.Remove(zombie);
+
+        if (zombieObject == null) // 3D object was already destroyed elsewhere
+        {
+            return;
+        }
+
+        var behaviour = zombieObject.GetComponent<Enemy3dBehaviour>();
+        if (behaviour != null)
+        {
+            behaviour.callerDestroy(zombie);
+        }
+        else
+        {
+            Destroy(zombieObject);
+        }
     }
 
     public GameHandler GetGH()
