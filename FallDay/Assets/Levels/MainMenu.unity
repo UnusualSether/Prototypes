@@ -361,6 +361,7 @@ GameObject:
   - component: {fileID: 1684983270}
   - component: {fileID: 1684983271}
   - component: {fileID: 1684983272}
+  - component: {fileID: 1684983273}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -740,6 +741,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SequenceSfxBridge
   debugLog: 0
+--- !u!114 &1684983273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684983264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f90364262f35d43bc040fced7b3a1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameplaySfxBridge
+  footstepId: footstep
+  monsterAttackId: monster_attack
+  playerHurtId: player_hurt
+  stepDistance: 0.6
+  minStepInterval: 0.2
+  maxJumpPerFrame: 2
+  hurtThresholdPercent: 0.1
+  debugLog: 1
 --- !u!1001 &1736291805
 PrefabInstance:
   m_ObjectHideFlags: 0

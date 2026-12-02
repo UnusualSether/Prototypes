@@ -25,9 +25,44 @@ public class SfxEntry
     public float cooldown = 0.04f;
 }
 
-
+/// <summary>
+/// Grupo de efeitos sonoros. Sugestão: uma biblioteca para UI, uma para o jogador, uma para inimigos/explosões.
+/// Botão direito no Project > Create > Audio > Sfx Library.
+/// </summary>
 [CreateAssetMenu(menuName = "Audio/Sfx Library", fileName = "NewSfxLibrary")]
 public class SfxLibrary : ScriptableObject
 {
     public List<SfxEntry> entries = new List<SfxEntry>();
+
+    // Atalhos no menu ⋮ do Inspector: criam entradas já com os valores padrão certos
+    // (o botão + da lista cria entradas zeradas, com volume 0).
+
+    [ContextMenu("Adicionar entrada (valores padrão)")]
+    private void AddDefaultEntry()
+    {
+        entries.Add(new SfxEntry { id = "novo_som" });
+        MarkDirty();
+    }
+
+    [ContextMenu("Adicionar sons de gameplay (footstep, monster_attack, player_hurt, coin)")]
+    private void AddGameplayEntries()
+    {
+        AddIfMissing(new SfxEntry { id = "footstep", cooldown = 0.1f, minPitch = 0.92f, maxPitch = 1.08f });
+        AddIfMissing(new SfxEntry { id = "monster_attack", cooldown = 0.15f });
+        AddIfMissing(new SfxEntry { id = "player_hurt", cooldown = 0.3f });
+        AddIfMissing(new SfxEntry { id = "coin", cooldown = 0.05f, minPitch = 0.95f, maxPitch = 1.15f });
+        MarkDirty();
+    }
+
+    private void AddIfMissing(SfxEntry entry)
+    {
+        if (!entries.Exists(e => e != null && e.id == entry.id)) entries.Add(entry);
+    }
+
+    private void MarkDirty()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
+    }
 }

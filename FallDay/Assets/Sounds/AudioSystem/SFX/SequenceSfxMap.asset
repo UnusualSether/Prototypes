@@ -25,7 +25,7 @@ MonoBehaviour:
     cooldown: 0.04
   - id: shitBullet
     clips:
-    - {fileID: 8300000, guid: c4cdc3a9f184d42449c5f0f03051b489, type: 3}
+    - {fileID: 8300000, guid: 0748b726e13e1964f8d66a39e26ae884, type: 3}
     volume: 0.7
     minPitch: 0.95
     maxPitch: 1.05
@@ -35,7 +35,7 @@ MonoBehaviour:
     cooldown: 0.04
   - id: epicBullet
     clips:
-    - {fileID: 8300000, guid: 770a16ed66b6775408fc0d2f61b397c7, type: 3}
+    - {fileID: 8300000, guid: 0748b726e13e1964f8d66a39e26ae884, type: 3}
     volume: 0.7
     minPitch: 0.95
     maxPitch: 1.05
@@ -99,6 +99,36 @@ MonoBehaviour:
   - id: healingBullet
     clips:
     - {fileID: 8300000, guid: af38bc7331fd9594ea2e13ec245458e9, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: goodBullet
+    clips:
+    - {fileID: 8300000, guid: 254b6dc4bc246f640b581bb2caafd3e5, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: shitBullet
+    clips:
+    - {fileID: 8300000, guid: c4cdc3a9f184d42449c5f0f03051b489, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: epicBullet
+    clips:
+    - {fileID: 8300000, guid: 770a16ed66b6775408fc0d2f61b397c7, type: 3}
     volume: 1
     minPitch: 0.95
     maxPitch: 1.05

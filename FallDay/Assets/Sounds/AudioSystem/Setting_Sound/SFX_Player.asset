@@ -22,3 +22,44 @@ MonoBehaviour:
     minDistance: 0
     maxDistance: 0
     cooldown: 0
+  - id: footstep
+    clips:
+    - {fileID: 8300000, guid: 8af6118c2e6dc1245a0ab6b7e45fb8c2, type: 3}
+    - {fileID: 8300000, guid: 0179b4ec7c5dffb47b4a160b074ba87e, type: 3}
+    - {fileID: 8300000, guid: 49b26e4838f14164c92379c3e7940dad, type: 3}
+    volume: 1
+    minPitch: 0.92
+    maxPitch: 1.08
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.1
+  - id: monster_attack
+    clips: []
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.15
+  - id: player_hurt
+    clips:
+    - {fileID: 8300000, guid: 170ce555a69a84d4f9721a4f3100bfa5, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.3
+  - id: coin
+    clips:
+    - {fileID: 8300000, guid: daed6abc06dff9b4db3db03e3a516cf7, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.15
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.05
