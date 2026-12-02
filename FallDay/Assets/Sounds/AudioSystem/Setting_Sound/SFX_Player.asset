@@ -13,15 +13,6 @@ MonoBehaviour:
   m_Name: SFX_Player
   m_EditorClassIdentifier: Assembly-CSharp::SfxLibrary
   entries:
-  - id: 
-    clips: []
-    volume: 0
-    minPitch: 0
-    maxPitch: 0
-    spatialBlend: 0
-    minDistance: 0
-    maxDistance: 0
-    cooldown: 0
   - id: footstep
     clips:
     - {fileID: 8300000, guid: 8af6118c2e6dc1245a0ab6b7e45fb8c2, type: 3}
@@ -46,7 +37,7 @@ MonoBehaviour:
   - id: player_hurt
     clips:
     - {fileID: 8300000, guid: 170ce555a69a84d4f9721a4f3100bfa5, type: 3}
-    - {fileID: 8300000, guid: 2291401dc64c72242a0f5f96f90c49f2, type: 3}
+    - {fileID: 8300000, guid: ffc5d121ad2ff2a45b1d24f0ec7d3cd5, type: 3}
     volume: 1
     minPitch: 0.95
     maxPitch: 1.05

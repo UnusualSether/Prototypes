@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 412506448673964737}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1413934, y: 0.5204738, z: -0.0878713, w: 0.8374925}
+  m_LocalRotation: {x: -0.017178513, y: 0.15842205, z: 0.002756691, w: 0.9872182}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 2161411980007192437}
   - component: {fileID: 2911725528273654127}
   - component: {fileID: -5722916083319747293}
+  - component: {fileID: 3472226233721668296}
   m_Layer: 0
   m_Name: ShamblerPrefab
   m_TagString: Untagged
@@ -234,6 +235,26 @@ MonoBehaviour:
   SciseOfCube: 1
   OuterColler: {r: 0.5, g: 0.5, b: 0, a: 0.5}
   InnerColler: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &3472226233721668296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4019750633462361863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64f49f185d0ffd344a30c421ee601395, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFootstepsSfx
+  pathFolower: {fileID: 2911725528273654127}
+  footstepId: zombie_footstep
+  stepDistance: 0.01
+  minStepInterval: 0.25
+  volumeScale: 0.6
+  maxJumpPerFrame: 2
+  playAs2D: 1
+  debugLog: 1
 --- !u!1 &7397541882475646076
 GameObject:
   m_ObjectHideFlags: 0

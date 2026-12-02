@@ -11,6 +11,8 @@ using UnityEngine.SceneManagement;
 ///   Só toca se o jogador estiver ao alcance (fora do alcance o zumbi volta a perseguir e não ataca).
 /// - Dano relevante: queda de vida (frame a frame) de pelo menos X% da vida máxima.
 /// - Moedas: PlayerInstance.PlayerGainedCurrency (o mesmo evento que o GameInitializer liga ao MoneyHolder).
+/// - Morte do jogador: PlayerInstance.player_died (o mesmo evento que o GameHandler usa em HandleDeath).
+/// - Morte do zumbi: GameHandler.ZombieKilled, tocando na posição do zumbi.
 ///
 /// OBS: o valor enviado por GameHandler.PlayerTookDamage é sempre 0 ou 1 (CallPlayerDamage normaliza),
 /// por isso o dano real é medido pela diferença de vida (player.current_hp), e não pelo evento.
@@ -22,21 +24,8 @@ public class GameplaySfxBridge : MonoBehaviour
     [SerializeField] private string monsterAttackId = "monster_attack";
     [SerializeField] private string playerHurtId = "player_hurt";
     [SerializeField] private string coinId = "coin";
-    /**/
-    [Header("Dano no jogador")]
-    [Tooltip("Volume mínimo quando o dano é muito pequeno (ex.: 1% da vida máxima).")]
-    [Range(0f, 1f)]
-    [SerializeField] private float minHurtVolume = 0.25f;
-
-    [Tooltip("Volume máximo quando o dano atinge ou passa da proporção de referência.")]
-    [Range(0f, 1f)]
-    [SerializeField] private float maxHurtVolume = 1.0f;
-
-    [Tooltip("Fração da vida máxima que já resulta em volume máximo. Ex.: 0.50 = perder 50% ou mais de uma vez já toca no volume máximo.")]
-    [Range(0.01f, 1f)]
-    [SerializeField] private float fullVolumeDamageRatio = 0.50f;
-
-    /**/
+    [SerializeField] private string playerDeathId = "player_death";
+    [SerializeField] private string zombieDeathId = "zombie_death";
 
     [Header("Passos")]
     [Tooltip("Distância (unidades do mundo) entre um passo e outro.")]
@@ -70,6 +59,7 @@ public class GameplaySfxBridge : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
         GameHandler.PlayerTookDamage += OnPlayerTookDamage;
         PlayerInstance.PlayerGainedCurrency += OnCurrencyGained;
+        PlayerInstance.player_died += OnPlayerDied;
         Hook();
     }
 
@@ -80,14 +70,24 @@ public class GameplaySfxBridge : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
         GameHandler.PlayerTookDamage -= OnPlayerTookDamage;
         PlayerInstance.PlayerGainedCurrency -= OnCurrencyGained;
+        PlayerInstance.player_died -= OnPlayerDied;
+        UnhookHandler();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => Hook();
 
     // Procura o que existe na cena atual (GameHandler e jogador)
+    private void UnhookHandler()
+    {
+        if (handler != null) handler.ZombieKilled -= OnZombieKilled;
+    }
+
     private void Hook()
     {
+        UnhookHandler();
+
         handler = FindFirstObjectByType<GameHandler>();
+        if (handler != null) handler.ZombieKilled += OnZombieKilled;
         playerControl = FindFirstObjectByType<PlayerControl>();
 
         pathFolower = null;
@@ -164,6 +164,25 @@ public class GameplaySfxBridge : MonoBehaviour
         AudioManager.Play(coinId);
     }
 
+    // ---------------- Mortes ----------------
+
+    private void OnPlayerDied()
+    {
+        if (debugLog) Debug.Log("[GameplaySfx] jogador morreu", this);
+        AudioManager.Play(playerDeathId);
+    }
+
+    // Disparado uma vez por zumbi morto. Toca na posição dele, se ele ainda existir na cena
+    private void OnZombieKilled(Zombie zombie)
+    {
+        if (debugLog) Debug.Log("[GameplaySfx] zumbi morreu", this);
+
+        if (zombie != null && zombie.zombie_3d_space != null)
+            AudioManager.PlayAt(zombieDeathId, zombie.zombie_3d_space.transform.position);
+        else
+            AudioManager.Play(zombieDeathId);
+    }
+
     // ---------------- Dano relevante ----------------
 
     private void UpdateHurt()
@@ -180,29 +199,19 @@ public class GameplaySfxBridge : MonoBehaviour
             float lost = lastHp - hp;
             if (lost > 0f)
             {
-                // Calcula o quanto esse dano representa da vida máxima (0 a 1+)
-                float damageRatio = Mathf.Clamp01((lost / maxHp) / fullVolumeDamageRatio);
-                float hurtVolume = Mathf.Lerp(minHurtVolume, maxHurtVolume, damageRatio);
-
-                if (debugLog)
+                float needed = maxHp * hurtThresholdPercent;
+                if (lost >= needed)
                 {
-                    Debug.Log(
-                        $"[GameplaySfx] dano: {lost:F1}/{maxHp:F1} ({(lost / maxHp) * 100f:F1}%) | volume: {hurtVolume:F2}",
-                        this
-                    );
+                    if (debugLog) Debug.Log($"[GameplaySfx] dano relevante: perdeu {lost} de {maxHp} (mínimo {needed})", this);
+                    AudioManager.Play(playerHurtId);
                 }
-
-                PlayHurtSound(hurtVolume);
+                else if (debugLog)
+                {
+                    Debug.Log($"[GameplaySfx] perda pequena ignorada: {lost} (mínimo {needed})", this);
+                }
             }
         }
 
         lastHp = hp;
-    }
-
-    private void PlayHurtSound(float volume)
-    {
-        // Se o seu AudioManager tiver um método com volume (ex.: Play(id, volume)), use-o aqui.
-        // Caso ele tenha apenas AudioManager.Play(string id), mantenha a linha abaixo.
-        AudioManager.Play(playerHurtId);
     }
 }

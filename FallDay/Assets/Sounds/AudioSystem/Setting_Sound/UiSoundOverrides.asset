@@ -16,6 +16,6 @@ MonoBehaviour:
   - elementName: NextPage
     soundId: Paper_Id
   - elementName: trinket_toggle
-    soundId: Trinked_Select
+    soundId: 
   - elementName: buy_button
-    soundId: Locked_Trinked
+    soundId: 

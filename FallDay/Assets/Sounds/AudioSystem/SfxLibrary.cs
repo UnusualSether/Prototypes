@@ -25,10 +25,7 @@ public class SfxEntry
     public float cooldown = 0.04f;
 }
 
-/// <summary>
-/// Grupo de efeitos sonoros. Sugestão: uma biblioteca para UI, uma para o jogador, uma para inimigos/explosões.
-/// Botão direito no Project > Create > Audio > Sfx Library.
-/// </summary>
+
 [CreateAssetMenu(menuName = "Audio/Sfx Library", fileName = "NewSfxLibrary")]
 public class SfxLibrary : ScriptableObject
 {
@@ -51,6 +48,43 @@ public class SfxLibrary : ScriptableObject
         AddIfMissing(new SfxEntry { id = "monster_attack", cooldown = 0.15f });
         AddIfMissing(new SfxEntry { id = "player_hurt", cooldown = 0.3f });
         AddIfMissing(new SfxEntry { id = "coin", cooldown = 0.05f, minPitch = 0.95f, maxPitch = 1.15f });
+        MarkDirty();
+    }
+
+    [ContextMenu("Adicionar sons de inimigos, mortes e transições")]
+    private void AddEnemyAndTransitionEntries()
+    {
+        AddIfMissing(new SfxEntry { id = "zombie_footstep", cooldown = 0.03f, spatialBlend = 1f, minDistance = 3f, maxDistance = 25f, minPitch = 0.9f, maxPitch = 1.1f });
+        AddIfMissing(new SfxEntry { id = "zombie_death", cooldown = 0.05f, spatialBlend = 0.8f, minDistance = 3f, maxDistance = 30f });
+        AddIfMissing(new SfxEntry { id = "player_death", cooldown = 0.5f });
+        AddIfMissing(new SfxEntry { id = "transition_door", cooldown = 0.2f });
+        AddIfMissing(new SfxEntry { id = "transition_stairs", cooldown = 0.2f });
+        MarkDirty();
+    }
+
+    [ContextMenu("Adicionar sons básicos de UI (Click, Back, Confirm, ui_click, ui_slide)")]
+    private void AddBasicUiEntries()
+    {
+        // Click, Back e Confirm são os nomes que os painéis do menu pedem (BottomSheetPanel, TrinkedPanel, LevelPanel, TutorialPanel)
+        AddIfMissing(new SfxEntry { id = "Click" });
+        AddIfMissing(new SfxEntry { id = "Back" });
+        AddIfMissing(new SfxEntry { id = "Confirm" });
+        AddIfMissing(new SfxEntry { id = "ui_click" });
+        AddIfMissing(new SfxEntry { id = "ui_slide", cooldown = 0.08f });
+        MarkDirty();
+    }
+
+    [ContextMenu("Adicionar sons do menu (placa e trinkets)")]
+    private void AddMenuEntries()
+    {
+        // Cooldown curto: o som da pedra toca a cada clique, mesmo com apertos rápidos
+        AddIfMissing(new SfxEntry { id = "slab_up", cooldown = 0.05f });
+        AddIfMissing(new SfxEntry { id = "slab_down", cooldown = 0.05f });
+        AddIfMissing(new SfxEntry { id = "trinket_equip" });
+        AddIfMissing(new SfxEntry { id = "trinket_unequip" });
+        AddIfMissing(new SfxEntry { id = "trinket_equip_fail" });
+        AddIfMissing(new SfxEntry { id = "trinket_unlock" });
+        AddIfMissing(new SfxEntry { id = "trinket_unlock_fail" });
         MarkDirty();
     }
 
