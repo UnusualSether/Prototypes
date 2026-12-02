@@ -57,8 +57,8 @@ MonoBehaviour:
   - {fileID: 1229251533, guid: 24f55e67c45a6af47869f8bb524029da, type: 3}
   - {fileID: -1166906996, guid: 24f55e67c45a6af47869f8bb524029da, type: 3}
   - {fileID: 1071566753, guid: 24f55e67c45a6af47869f8bb524029da, type: 3}
-  _acquired: 1
-  _trinket_cost: 0
+  _acquired: 0
+  _trinket_cost: 20
   AdvantageousEnemy: Tank
   DisadvantegousEnemy: Runner
   reduced_damage: 3

@@ -18,7 +18,8 @@ MonoBehaviour:
   _trinket_description: '"It has such sights to show you."'
   _trinket_effect_desc: Deal 1.5x damage, but every other hit to a zombie heals them
     for the damage they would've taken (Without modifiers)
-  _trinket_effect_desc_pt: 
+  _trinket_effect_desc_pt: Apliqye mais 1.5x dano. Mas todo outro tiro em um zumbi
+    o cura pelo mesmo dano que tomaria (Sem modificadores.)
   _trinket_sprite:
   - {fileID: -1703441144, guid: 3bdc829588911f442a191885af0903ad, type: 3}
   - {fileID: 1133969749, guid: 3bdc829588911f442a191885af0903ad, type: 3}
@@ -55,5 +56,5 @@ MonoBehaviour:
   - {fileID: 1202334070, guid: 3bdc829588911f442a191885af0903ad, type: 3}
   - {fileID: 2131451602, guid: 3bdc829588911f442a191885af0903ad, type: 3}
   - {fileID: -771025318, guid: 3bdc829588911f442a191885af0903ad, type: 3}
-  _acquired: 1
-  _trinket_cost: 0
+  _acquired: 0
+  _trinket_cost: 45

@@ -13,15 +13,15 @@ public class FinalSceneManager : MonoBehaviour
     public GameObject DiscScratchObj;
 
     public Button return_button;
-
+    private bool ButtonTrigerd = false;
     public void Start()
     {
+        ButtonTrigerd = false;
         StartCoroutine(TextFadeIn(somethings_text, 5f, 5f));
     }
 
     public IEnumerator TextFadeIn(TMP_Text to_fade_in, float delay_before_fade_in, float fade_magnitude)
     {
-
         // Start fully transparent
         Color c = to_fade_in.color;
         c.a = 0f;
@@ -54,6 +54,8 @@ public class FinalSceneManager : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        if (ButtonTrigerd) {return; }
+        ButtonTrigerd = true;
         BetterSceneManager.LoadScene("MainMenu", AnimationType.Stairs);
     }
 

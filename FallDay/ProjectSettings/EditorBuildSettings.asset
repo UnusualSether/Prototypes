@@ -8,10 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Levels/MainMenu.unity
     guid: d3c6cb3ebda2f3b44a9d6768d17632f1
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Configs.unity
     guid: 5d34cd8f6e642bf4da5f25dbce49263b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LevelSelect.unity
     guid: 5195b32a087a64d4eb0871454a51f292
   - enabled: 1
@@ -24,7 +24,7 @@ EditorBuildSettings:
     path: Assets/Levels/Level3.unity
     guid: 74712183a9776514880c5751f765b636
   - enabled: 1
-    path: Assets/Scenes/BetaEnd.unity
+    path: Assets/Levels/BetaEnd.unity
     guid: 523ed79fe7f07734f98342f0247ad19f
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: e3a97b11186da0d4b8f77b8b67235f30, type: 2}

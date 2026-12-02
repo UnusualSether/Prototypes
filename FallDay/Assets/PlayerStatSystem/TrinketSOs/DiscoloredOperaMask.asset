@@ -56,8 +56,8 @@ MonoBehaviour:
   - {fileID: 1043296821, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
   - {fileID: 163975673, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
   - {fileID: -481343280, guid: 81f35a7673c0d134c8b6be26e47293f1, type: 3}
-  _acquired: 1
-  _trinket_cost: 0
+  _acquired: 0
+  _trinket_cost: 45
   stalked_list:
   - id: 0
     hp: 38
