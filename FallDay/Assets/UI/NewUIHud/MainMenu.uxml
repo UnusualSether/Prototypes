@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/menu-button.uss?fileID=7433441132597879392&amp;guid=5ff4fe793556fb647bf035ecb21b8114&amp;type=3#menu-button"/>
     <ui:VisualElement name="VisualElement" style="flex-grow: 1; height: auto; display: flex;">
-        <ui:VisualElement name="Menu" style="flex-grow: 1; width: 100%; height: 100%; position: absolute; align-items: center;">
+        <ui:VisualElement name="Menu" style="flex-grow: 1; width: 100%; height: 100%; position: absolute; align-items: center; display: flex;">
             <ui:Image source="project://database/Assets/UI/NewUIHud/Icons_menu/BG.png?fileID=21300000&amp;guid=8b5e1b191a602234d813cfc5864871e2&amp;type=3#BG" scale-mode="StretchToFill" name="Image" style="position: absolute; height: 100%; width: 100%; top: auto; left: auto;"/>
             <ui:VisualElement name="Title" style="flex-grow: 1; width: 90%; height: 40%; align-items: center; justify-content: space-between; align-self: center;">
                 <ui:Image source="project://database/Assets/UI/NewUIHud/Icons_menu/TITLE-export.png?fileID=2800000&amp;guid=f802f93f619f0a743b2830dde1817ede&amp;type=3#TITLE-export" style="width: 100%; height: 60%; align-items: center; justify-content: space-between; align-self: center; align-content: center; top: 5%;"/>
@@ -22,7 +22,7 @@
                     <ui:Button text="" name="openConfig" class="btn_setpainel" style="align-self: flex-start; align-content: stretch; width: 19%; height: 16%; justify-content: center; align-items: center; top: 3%; left: auto; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/BtnOff2Px.png?fileID=2800000&amp;guid=35c26a52b9ba28643a7e687762ec484f&amp;type=3#BtnOff2Px&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
                     <ui:Button text="" name="openEvents" class="btn_setpainel" style="align-self: flex-start; align-content: stretch; width: 19%; height: 16%; justify-content: center; align-items: center; top: 3%; left: auto; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/BtnOff3Px.png?fileID=2800000&amp;guid=3b0ce90a1100280499515b87c67e1a0e&amp;type=3#BtnOff3Px&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
                     <ui:Button text="" name="openShop" class="btn_setpainel" style="align-self: flex-start; align-content: stretch; width: 19%; height: 16%; justify-content: center; align-items: center; top: 3%; left: auto; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/BtnOff4Px.png?fileID=2800000&amp;guid=b8f852068c0f53743a07bf73ef6f09f9&amp;type=3#BtnOff4Px&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; translate: 0 0%; right: -1%;"/>
-                    <ui:VisualElement name="OptionsWindow" style="flex-grow: 1; width: 94%; align-self: center; height: 75%; padding-top: 0; margin-top: auto; margin-bottom: auto; position: absolute; top: 24%; bottom: auto; translate: 0 0%; align-items: center; justify-content: space-between; flex-direction: column; align-content: stretch; visibility: visible;">
+                    <ui:VisualElement name="OptionsWindow" style="flex-grow: 1; width: 94%; align-self: center; height: 75%; padding-top: 0; margin-top: auto; margin-bottom: auto; position: absolute; top: 24%; bottom: auto; translate: 0 0%; align-items: center; justify-content: space-between; flex-direction: column; align-content: stretch; visibility: visible; display: flex;">
                         <ui:Label text="Options" enable-rich-text="false" name="OptionTitle" parse-escape-sequences="false" style="align-self: center; font-size: 100%; margin-top: 2px; top: auto; width: 83%; height: 10%; align-items: center; justify-content: center; align-content: center; -unity-text-align: middle-center; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/northslash-personal-use-only/Northslash%20Personal%20Use%20Only.ttf?fileID=12800000&amp;guid=2ff41cf2ac0bdd0418ff7280658fb724&amp;type=3#Northslash Personal Use Only&quot;); color: rgb(0, 0, 0); white-space: normal; -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 0; -unity-font-style: normal; flex-shrink: 1; text-overflow: clip; left: auto; right: auto;">
                             <Bindings>
                                 <UnityEngine.Localization.LocalizedString property="text" table="GUID:3a4c8f6bc4064a84ba02c7692ca845dc" entry="Id(42743660544)"/>
@@ -41,7 +41,11 @@
                                 </ui:VisualElement>
                                 <ui:Button text="" name="RightLanguage" icon-image="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=-1087164816274819069&amp;guid=90d2d8ed0a1fdfe46a7126bdc0df9cb7&amp;type=3#arrow-right@2x" style="flex-direction: row-reverse; flex-wrap: nowrap; justify-content: center; align-items: center; align-self: auto; white-space: nowrap; align-content: flex-start; height: 100%; background-image: url(&quot;project://database/Assets/UI/NewUIHud/In_game/Btnon2-export.png?fileID=2800000&amp;guid=8ada1a3be1177394e8b913e34f2d1ef0&amp;type=3#Btnon2-export&quot;); width: 15%; background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
                             </ui:VisualElement>
-                            <ui:Toggle label="Vibração" name="HapticsToggle" focusable="false" class="switch-toggle" style="font-size: 66px; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/northslash-personal-use-only/Northslash%20Personal%20Use%20Only.ttf?fileID=12800000&amp;guid=2ff41cf2ac0bdd0418ff7280658fb724&amp;type=3#Northslash Personal Use Only&quot;); top: 135px;"/>
+                            <ui:Toggle label="Vibração" name="HapticsToggle" focusable="false" class="switch-toggle" style="font-size: 66px; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/northslash-personal-use-only/Northslash%20Personal%20Use%20Only.ttf?fileID=12800000&amp;guid=2ff41cf2ac0bdd0418ff7280658fb724&amp;type=3#Northslash Personal Use Only&quot;); top: 135px;">
+                                <Bindings>
+                                    <UnityEngine.Localization.LocalizedString property="label" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(343795752587264)"/>
+                                </Bindings>
+                            </ui:Toggle>
                         </ui:VisualElement>
                         <ui:VisualElement name="SoundController" style="flex-grow: 1; width: 80%; height: 90%; position: absolute; top: 3%; left: auto; align-self: center; flex-direction: column; align-content: center; justify-content: space-around; align-items: center; right: auto; bottom: auto; flex-shrink: 0; visibility: visible; display: flex; overflow: visible;">
                             <ui:Slider label="Master Volume" value="1" high-value="2" enabled="true" name="MasterVolume" low-value="0.0001" fill="true" focusable="false" direction="Horizontal" page-size="0" show-input-field="false" inverted="false" style="display: flex; overflow: visible; visibility: visible; -unity-font-style: normal; flex-direction: column; height: 5%; top: auto; margin-right: -2px; width: 50%; left: 20%; font-size: 60%; scale: 2 2; rotate: 0; min-height: auto; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/northslash-personal-use-only/Northslash%20Personal%20Use%20Only.ttf?fileID=12800000&amp;guid=2ff41cf2ac0bdd0418ff7280658fb724&amp;type=3#Northslash Personal Use Only&quot;); -unity-text-align: middle-left; align-self: flex-start; -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 0; color: rgb(0, 0, 0); align-items: flex-start;">
@@ -86,15 +90,27 @@
         <ui:VisualElement name="level_btn" style="flex-grow: 1; height: 32%; align-self: stretch; justify-content: space-around; align-items: center; flex-direction: column-reverse; align-content: stretch; width: 100%; display: flex;">
             <ui:Button text="Floor1" name="level1" enabled="true" style="font-size: 120%; width: 60%; height: 24%; position: relative; top: auto; left: auto; background-image: url(&quot;project://database/Assets/UI/PausePaperPixel.png?fileID=2800000&amp;guid=b28010cee50b623479edd2accf70d623&amp;type=3#PausePaperPixel&quot;); background-size: 100% 160%; -unity-background-image-tint-color: rgb(255, 255, 255); opacity: 1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/schiet-schriefmaschin/SchietSchriefmaschin.ttf?fileID=12800000&amp;guid=53a7021a0812fa84db9ff3d2647c6a95&amp;type=3#SchietSchriefmaschin&quot;); background-color: rgb(56, 56, 56); border-left-color: rgb(26, 26, 26); border-right-color: rgb(26, 26, 26); border-top-color: rgb(26, 26, 26); border-bottom-color: rgb(26, 26, 26); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;">
                 <ui:Image source="project://database/Assets/UI/LockPixel.png?fileID=21300000&amp;guid=67184bff09fd18545a79e7b0b90b0fd7&amp;type=3#LockPixel" scale-mode="StretchToFill" name="Image" enabled="true" picking-mode="Position" style="flex-grow: 1; width: 30%; position: relative; top: auto; left: auto; opacity: 1; height: 100%; align-self: center; display: none;"/>
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(77917303689216)"/>
+                </Bindings>
             </ui:Button>
             <ui:Button text="Floor 2" name="level2" enabled="false" style="font-size: 120px; width: 60%; height: 24%; position: relative; top: auto; left: auto; background-image: url(&quot;project://database/Assets/UI/PausePaperPixel.png?fileID=-3535282&amp;guid=b28010cee50b623479edd2accf70d623&amp;type=3#PausePaperPixel_0&quot;); background-size: 100% 160%; -unity-background-image-tint-color: rgb(125, 122, 122); opacity: 1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/schiet-schriefmaschin/SchietSchriefmaschin.ttf?fileID=12800000&amp;guid=53a7021a0812fa84db9ff3d2647c6a95&amp;type=3#SchietSchriefmaschin&quot;); background-color: rgb(164, 164, 164); align-items: center; justify-content: space-around; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px;">
                 <ui:Image source="project://database/Assets/UI/LockPixel.png?fileID=21300000&amp;guid=67184bff09fd18545a79e7b0b90b0fd7&amp;type=3#LockPixel" scale-mode="StretchToFill" name="Image" enabled="true" picking-mode="Position" style="flex-grow: 1; width: 30%; position: relative; top: auto; left: auto; opacity: 1; align-self: center; align-items: center; justify-content: space-between; height: 100%;"/>
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(77919367286784)"/>
+                </Bindings>
             </ui:Button>
             <ui:Button text="Floor 3" name="level3" enabled="false" style="font-size: 120px; width: 60%; height: 24%; position: relative; top: auto; left: auto; background-image: url(&quot;project://database/Assets/UI/PausePaperPixel.png?fileID=-3535282&amp;guid=b28010cee50b623479edd2accf70d623&amp;type=3#PausePaperPixel_0&quot;); background-size: 100% 160%; -unity-background-image-tint-color: rgb(126, 123, 123); opacity: 1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/schiet-schriefmaschin/SchietSchriefmaschin.ttf?fileID=12800000&amp;guid=53a7021a0812fa84db9ff3d2647c6a95&amp;type=3#SchietSchriefmaschin&quot;);">
                 <ui:Image source="project://database/Assets/UI/LockPixel.png?fileID=21300000&amp;guid=67184bff09fd18545a79e7b0b90b0fd7&amp;type=3#LockPixel" scale-mode="StretchToFill" name="Image" enabled="true" picking-mode="Position" style="flex-grow: 1; width: 30%; position: relative; top: auto; left: auto; opacity: 1; align-items: center; align-self: center; height: 100%;"/>
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(77921162448896)"/>
+                </Bindings>
             </ui:Button>
             <ui:Button text="Floor 4" name="level4" enabled="false" enable-rich-text="true" style="font-size: 120px; width: 60%; height: 24%; position: relative; top: auto; left: auto; background-image: url(&quot;project://database/Assets/UI/PausePaperPixel.png?fileID=-3535282&amp;guid=b28010cee50b623479edd2accf70d623&amp;type=3#PausePaperPixel_0&quot;); background-size: 100% 160%; -unity-background-image-tint-color: rgb(126, 123, 123); opacity: 1; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/schiet-schriefmaschin/SchietSchriefmaschin.ttf?fileID=12800000&amp;guid=53a7021a0812fa84db9ff3d2647c6a95&amp;type=3#SchietSchriefmaschin&quot;);">
                 <ui:Image source="project://database/Assets/UI/LockPixel.png?fileID=21300000&amp;guid=67184bff09fd18545a79e7b0b90b0fd7&amp;type=3#LockPixel" scale-mode="StretchToFill" name="Image" enabled="true" picking-mode="Position" style="flex-grow: 1; width: 30%; position: relative; top: auto; left: auto; opacity: 1; height: 100%; align-self: center; align-items: center; justify-content: center;"/>
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(77922202636288)"/>
+                </Bindings>
             </ui:Button>
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1; height: 20%; width: 100%;"/>
@@ -112,44 +128,110 @@
     <ui:VisualElement name="TutorialWindows" style="flex-grow: 1; position: absolute; display: none; -unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/northslash-personal-use-only/Northslash%20Personal%20Use%20Only.ttf?fileID=12800000&amp;guid=2ff41cf2ac0bdd0418ff7280658fb724&amp;type=3#Northslash Personal Use Only&quot;); font-size: 20%; align-items: center; justify-content: space-between; align-self: center; align-content: center; width: 100%; height: 100%;">
         <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%; position: absolute; background-color: rgba(0, 0, 0, 0.38);"/>
         <ui:VisualElement name="TutorialWindow1" class="paperset_bg" style="display: none;">
-            <ui:Label text="Conecte 3 ou mais icones  para atacar ou se defender baseado no tipo de bloco que foi combinado" name="Tutorial1Text" class="fontpaper" style="font-size: 70px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 5%; width: 80%;"/>
+            <ui:Label text="Conecte 3 ou mais icones  para atacar ou se defender baseado no tipo de bloco que foi combinado" name="Tutorial1Text" class="fontpaper" style="font-size: 70px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 5%; width: 80%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(15061045248)"/>
+                </Bindings>
+            </ui:Label>
             <ui:Image source="project://database/Assets/UI/NewUIHud/TutorialImage.png?fileID=5297123&amp;guid=81c286b13ced1874db7f5eced8c4c464&amp;type=3#TutorialImage_0" name="Image" style="height: 80%; width: 70%; position: relative; top: 5%; left: auto;"/>
         </ui:VisualElement>
         <ui:VisualElement name="TutorialWindow2" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); top: 180px; align-items: center; justify-content: space-around; align-self: center;">
-            <ui:Label text="Estes são os tipos de Blocos que você pode utilizar no jogo" name="Tutorial2Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 15%; background-size: 100% 20%; width: 80%;"/>
+            <ui:Label text="Estes são os tipos de Blocos que você pode utilizar no jogo" name="Tutorial2Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 8%; background-size: 100% 20%; width: 80%; display: flex;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(11910102994944)"/>
+                </Bindings>
+            </ui:Label>
             <ui:VisualElement style="flex-grow: 1; width: 80%; height: 80%; background-size: 100% 100%; left: 12%; top: 20%;">
-                <ui:Image source="project://database/Assets/Sprites/BulletButtons/BulletRenderedCrushedShadowedAse.png?fileID=2800000&amp;guid=b93b692265ed1d3409ca06cf763e32d4&amp;type=3#BulletRenderedCrushedShadowedAse" style="position: absolute; top: 26px; left: -160px; background-size: 100% 100%;"/>
-                <ui:Label text="Bala basica                                           Uma bala relativamente boa" class="fontpaper" style="position: relative; top: auto; left: auto; width: 70%; font-size: 48px; white-space: normal; background-size: 100% 100%; margin-bottom: 20px;"/>
-                <ui:Label text="Bala Avançada                                     a bala mais forte" class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: auto; left: auto; width: 70%; margin-bottom: 20px;"/>
-                <ui:Image source="project://database/Assets/Sprites/BulletButtons/SmallBulletRenderedCrushedShadowed.png?fileID=2800000&amp;guid=751514017931a5246986e94b189d3aaf&amp;type=3#SmallBulletRenderedCrushedShadowed" style="position: absolute; top: 317px; left: -106px;"/>
-                <ui:Label text="Bala mediana                                       a bala mais fraca " class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: auto; left: auto; width: 70%; margin-bottom: 20px;"/>
-                <ui:Label text="Kit de cura - Permite curar 1 de vida&#10;por bloco combinado" class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: auto; left: auto; width: 70%; margin-bottom: 20px;"/>
-                <ui:Image source="project://database/Assets/Sprites/BulletButtons/NewDodgeIcon2.png?fileID=2800000&amp;guid=a0e7cd333378edc4bbadceb260d05f0a&amp;type=3#NewDodgeIcon2" style="position: absolute; top: 675px; height: 131px; width: 164px; left: -128px;"/>
-                <ui:Label text="Afastamento - Faz você se afastar&#10;dos zumbis" class="fontpaper" style="position: relative; white-space: normal; font-size: 43px; top: auto; left: auto; width: 70%; margin-bottom: 20px; -unity-font-style: italic;"/>
+                <ui:Image source="project://database/Assets/Sprites/BulletButtons/SmallBulletRenderedCrushedShadowed.png?fileID=2800000&amp;guid=751514017931a5246986e94b189d3aaf&amp;type=3#SmallBulletRenderedCrushedShadowed" name="Image" style="position: absolute; top: -125px; left: -160px;"/>
+                <ui:Label text="Bala basica&#10;Uma bala relativamente boa" class="fontpaper" style="position: relative; top: -140px; left: auto; width: 70%; font-size: 48px; white-space: normal; background-size: 100% 100%; margin-bottom: 20px; -unity-font-style: italic;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(25144885334016)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Image source="project://database/Assets/Sprites/BulletButtons/BulletRenderedCrushedShadowedAse.png?fileID=2800000&amp;guid=b93b692265ed1d3409ca06cf763e32d4&amp;type=3#BulletRenderedCrushedShadowedAse" name="Image" style="position: absolute; top: 20px; left: -160px; background-size: 100% 100%;"/>
+                <ui:Label text="Bala Avançada&#10;a bala mais forte" class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: -140px; left: auto; width: 70%; margin-bottom: 20px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(26902537785344)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Image source="project://database/Assets/Sprites/BulletButtons/EpicBulletBitCrushedShadowed.png?fileID=2800000&amp;guid=0ddf7567a1a6ae14ab387c08bd995835&amp;type=3#EpicBulletBitCrushedShadowed" style="position: absolute; top: 185px; left: -160px;"/>
+                <ui:Label text="Bala mediana&#10;a bala mais fraca " class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: -140px; left: auto; width: 70%; margin-bottom: 20px; flex-wrap: nowrap;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(26937778327552)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Image source="project://database/Assets/Sprites/BulletButtons/HealthIconSprite.png?fileID=2800000&amp;guid=11fe5bcc092d37a4998bf2bdac8a4da2&amp;type=3#HealthIconSprite" scale-mode="ScaleToFit" style="position: absolute; top: 320px; height: 137px; width: 173px; left: -160px;"/>
+                <ui:Label text="Kit de cura - Permite curar 1 de vida&#10;por bloco combinado" class="fontpaper" style="position: relative; white-space: normal; font-size: 48px; top: -140px; left: auto; width: 70%; margin-bottom: 20px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(26961014771712)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Image source="project://database/Assets/Sprites/BulletButtons/NewDodgeIcon2.png?fileID=2800000&amp;guid=a0e7cd333378edc4bbadceb260d05f0a&amp;type=3#NewDodgeIcon2" style="position: absolute; top: 500px; height: 131px; width: 164px; left: -160px;"/>
+                <ui:Label text="Afastamento - Faz os Zumbis&#10;Se afastarem de você" class="fontpaper" style="position: relative; white-space: normal; font-size: 43px; top: -120px; left: auto; width: 70%; margin-bottom: 20px; -unity-font-style: italic;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(26973866119168)"/>
+                    </Bindings>
+                </ui:Label>
             </ui:VisualElement>
-            <ui:Image source="project://database/Assets/Sprites/BulletButtons/EpicBulletBitCrushedShadowed.png?fileID=2800000&amp;guid=0ddf7567a1a6ae14ab387c08bd995835&amp;type=3#EpicBulletBitCrushedShadowed" style="position: absolute; top: 808px; left: 115px;"/>
-            <ui:Image source="project://database/Assets/Sprites/BulletButtons/HealthIconSprite.png?fileID=2800000&amp;guid=11fe5bcc092d37a4998bf2bdac8a4da2&amp;type=3#HealthIconSprite" scale-mode="ScaleToFit" style="position: absolute; top: 1104px; height: 137px; width: 173px; left: 75px;"/>
         </ui:VisualElement>
-        <ui:VisualElement name="TutorialWindow3" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); background-size: 100% 100%; top: 180px; align-items: center; justify-content: space-between;">
-            <ui:Label text="Apos derrotar todos os zumbis de uma fase você pode escolher qual caminho escolher, cada um com uma recompensa a escolher sendo elas:" name="Tutorial3Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 10%; background-size: 100% 100%; width: 80%; height: 40%;"/>
-            <ui:VisualElement style="flex-grow: 1; height: 50%; width: 90%;">
+        <ui:VisualElement name="TutorialWindow3" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); background-size: 100% 100%; top: 178px; align-items: center; justify-content: space-between; left: 0;">
+            <ui:Label text="Apos derrotar todos os zumbis de uma fase você pode escolher qual caminho escolher, cada um com uma recompensa a escolher sendo elas:" name="Tutorial3Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 10%; background-size: 100% 100%; width: 80%; height: 40%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(45666620755968)"/>
+                </Bindings>
+            </ui:Label>
+            <ui:VisualElement name="VisualElement" style="flex-grow: 1; height: 50%; width: 90%;">
                 <ui:Image source="project://database/Assets/ArtTechDemo/Sprites/Coinpixel.png?fileID=2800000&amp;guid=e048d6fbd0881d04491ed5fec69416a9&amp;type=3#Coinpixel" style="position: absolute; top: 176px; left: 43px; height: 376px; width: 405px;"/>
                 <ui:Image source="project://database/Assets/Sprites/BulletButtons/HealthIconSprite.png?fileID=2800000&amp;guid=11fe5bcc092d37a4998bf2bdac8a4da2&amp;type=3#HealthIconSprite" style="position: absolute; top: 288px; left: auto; height: 184px; width: 191px; right: 136px;"/>
-                <ui:Label text="Sala                                               Sala&#10;de Dinheiro            OU            de Cura" class="fontpaper" style="position: relative; top: 495px; left: auto; font-size: 40px; -unity-text-align: upper-center; white-space: normal; align-self: center;"/>
+                <ui:Label text="Sala de Dinheiro" class="fontpaper" style="position: relative; top: 495px; left: -244px; font-size: 40px; -unity-text-align: upper-center; white-space: normal; align-self: center; width: 194px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(46892976525312)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="OU" class="fontpaper" style="position: relative; top: 403px; left: 20px; font-size: 40px; -unity-text-align: upper-center; white-space: normal; align-self: center; width: 83px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(47453994045440)"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Sala de Cura" class="fontpaper" style="position: relative; top: 311px; left: 250px; font-size: 40px; -unity-text-align: upper-center; white-space: normal; align-self: center; width: 174px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(46912702337024)"/>
+                    </Bindings>
+                </ui:Label>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="TutorialWindow4" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; top: 180px; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); align-items: center; justify-content: space-between;">
-            <ui:Label text="Esta é a sua barra de vida" name="Tutorial4Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; height: 10%; top: 15%; width: 80%;"/>
+            <ui:Label text="Esta é a sua barra de vida" name="Tutorial4Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; height: 10%; top: 15%; width: 80%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(48982746550272)"/>
+                </Bindings>
+            </ui:Label>
             <ui:Image source="project://database/Assets/UI/NewUIHud/Captura%20de%20tela%202026-11-30%20100827.png?fileID=2800000&amp;guid=598a4ea82df61524b82de49b2012e27f&amp;type=3#Captura de tela 2026-11-30 100827" scale-mode="StretchToFill" style="top: -2%; width: 75%; position: relative; left: auto; height: 264px; align-self: center; align-items: center; justify-content: space-around; align-content: center;"/>
-            <ui:Label text="Para cada zumbi que te atacar, você perdera vida baseada em qual zumbi te ataco, tome cuidado com aqueles que causam muito dano " name="Tutorial4Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; left: auto; width: 80%; height: auto; align-self: center; justify-content: center; align-items: center; align-content: center; top: -10%;"/>
+            <ui:Label text="Para cada zumbi que te atacar, você perdera vida baseada em qual zumbi te ataco, tome cuidado com aqueles que causam muito dano " name="Tutorial4Text" class="fontpaper" style="font-size: 73px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; left: auto; width: 80%; height: auto; align-self: center; justify-content: center; align-items: center; align-content: center; top: -10%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(49689813929984)"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="TutorialWindow5" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); top: 180px; align-items: center; justify-content: space-between;">
-            <ui:Label text="Vamos falar um pouco sobre os zumbis, enquanto o jogo permite você atirar em zumbis aleatorios você pode selecionar quais zumbis ataca utilizando a tela de icones em cima dos blocos de combinação." name="Tutorial6Text" class="fontpaper" style="font-size: 60px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 15%; width: 80%;"/>
-            <ui:Label text="Basta clicar e o jogo imediatamente começara a focar no zumbi selecionado!" name="Tutorial6Text" class="fontpaper" style="font-size: 60px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 20%; width: 80%;"/>
+            <ui:Label text="Vamos falar um pouco sobre os zumbis, enquanto o jogo permite você atirar em zumbis aleatorios você pode selecionar quais zumbis ataca utilizando a tela de icones em cima dos blocos de combinação." name="Tutorial6Text" class="fontpaper" style="font-size: 60px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 15%; width: 80%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(51347344150528)"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label text="Basta clicar e o jogo imediatamente começara a focar no zumbi selecionado!" name="Tutorial6Text" class="fontpaper" style="font-size: 60px; -unity-text-align: upper-center; position: relative; bottom: auto; white-space: normal; top: 20%; width: 80%;">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(52108559994880)"/>
+                </Bindings>
+            </ui:Label>
             <ui:Image source="project://database/Assets/UI/NewUIHud/Captura%20de%20tela%202026-11-30%20101351.png?fileID=21300000&amp;guid=21666e32ad91d494ea6404b332ded1d5&amp;type=3#Captura de tela 2026-11-30 101351" style="position: relative; top: auto; left: auto; width: 80%; height: 580px;"/>
         </ui:VisualElement>
         <ui:VisualElement name="TutorialWindow6" style="flex-grow: 1; position: absolute; height: 1728px; width: 1080px; background-color: rgba(226, 217, 201, 0); display: none; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD.png?fileID=2800000&amp;guid=7e957a44269d28743be427a3c6de77d6&amp;type=3#paperD&quot;); top: 180px; align-items: center; justify-content: space-between;">
-            <ui:Label text="Parabens você completou o Tutorial!&#10;&#10;&#10;&#10;&#10;&#10;Agora explore a mansão, mas tenha cuidado com os perigos que ira encontrar! " name="Tutorial5Text" class="fontpaper"/>
+            <ui:Label text="Parabens você completou o Tutorial!&#10;&#10;&#10;&#10;&#10;&#10;Agora explore a mansão, mas tenha cuidado com os perigos que ira encontrar! " name="Tutorial5Text" class="fontpaper">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:2d7f2914bd702c143a54ed6c45f1ad55" entry="Id(59787500146688)"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:Button text="" name="NextPage" class="btn_setpainel" style="position: relative; top: 37%; left: auto; width: 196px; height: 182px; font-size: 70px; display: flex; align-items: flex-end; align-self: flex-end; align-content: flex-end; justify-content: space-around; bottom: auto; background-image: url(&quot;project://database/Assets/UI/NewUIHud/Icons_menu/paperD_btn_03.png?fileID=2800000&amp;guid=9aae4666035ac6f40b95cf5589183e10&amp;type=3#paperD_btn_03&quot;); background-color: rgba(188, 188, 188, 0); border-left-color: rgba(149, 149, 149, 0); border-right-color: rgba(149, 149, 149, 0); border-top-color: rgba(149, 149, 149, 0); border-bottom-color: rgba(149, 149, 149, 0); -unity-text-align: middle-center; right: 8%;"/>
     </ui:VisualElement>

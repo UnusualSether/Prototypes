@@ -43,7 +43,7 @@ public class BottomSheetPanel
 
         _openConfig?.RegisterCallback<ClickEvent>(OnOpenConfig);
         _openSound?.RegisterCallback<ClickEvent>(OnOpenSound);
-        _openEvents?.RegisterCallback<ClickEvent>(OnOpenEvents);
+        //_openEvents?.RegisterCallback<ClickEvent>(OnOpenEvents);
         _closeMenu?.RegisterCallback<ClickEvent>(OnClose);
 
         UIUtils.BindSound(sound, _openConfig, "Click");
@@ -55,7 +55,7 @@ public class BottomSheetPanel
 
     private void OnOpenConfig(ClickEvent evt) => Open(Content.Config);
     private void OnOpenSound(ClickEvent evt) => Open(Content.Sound);
-    private void OnOpenEvents(ClickEvent evt) => Open(Content.Events);
+    //private void OnOpenEvents(ClickEvent evt) => Open(Content.Events);
 
     private void Open(Content content)
     {
@@ -140,7 +140,7 @@ public class BottomSheetPanel
 
         _openConfig?.UnregisterCallback<ClickEvent>(OnOpenConfig);
         _openSound?.UnregisterCallback<ClickEvent>(OnOpenSound);
-        _openEvents?.UnregisterCallback<ClickEvent>(OnOpenEvents);
+        //_openEvents?.UnregisterCallback<ClickEvent>(OnOpenEvents);
         _closeMenu?.UnregisterCallback<ClickEvent>(OnClose);
     }
 }
