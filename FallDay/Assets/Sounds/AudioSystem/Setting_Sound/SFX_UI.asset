@@ -63,3 +63,93 @@ MonoBehaviour:
     minDistance: 2
     maxDistance: 30
     cooldown: 0.04
+  - id: Paper_Id
+    clips:
+    - {fileID: 8300000, guid: f9a1b232dacd48344adcdf5080ab2f19, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: Locked_Trinked
+    clips:
+    - {fileID: 8300000, guid: 3bb850aecae3d5e4bb6998bf9333fb5e, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: slab_up
+    clips:
+    - {fileID: 8300000, guid: 816c29bfe781bf544a7c1be3e8f0fc4a, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.2
+  - id: slab_down
+    clips:
+    - {fileID: 8300000, guid: 816c29bfe781bf544a7c1be3e8f0fc4a, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.2
+  - id: trinket_equip
+    clips:
+    - {fileID: 8300000, guid: 6179650fb7d56b744a04813cf1b4c655, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: trinket_unequip
+    clips:
+    - {fileID: 8300000, guid: 413fa2802d391f941a505169215c243b, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: trinket_equip_fail
+    clips:
+    - {fileID: 8300000, guid: 3bb850aecae3d5e4bb6998bf9333fb5e, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: trinket_unlock
+    clips:
+    - {fileID: 8300000, guid: daed6abc06dff9b4db3db03e3a516cf7, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: trinket_unlock_fail
+    clips:
+    - {fileID: 8300000, guid: 3bb850aecae3d5e4bb6998bf9333fb5e, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04

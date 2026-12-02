@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4504705335701069180}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15255594, y: 0.5097096, z: -0.092388205, w: 0.8416575}
+  m_LocalRotation: {x: -0, y: 0.15379271, z: -0, w: 0.98810315}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 6102984875840490107}
   - component: {fileID: 5795788025339709590}
   - component: {fileID: 2401824309393818178}
+  - component: {fileID: 5680131692996304086}
   m_Layer: 0
   m_Name: RunnerPrefab
   m_TagString: Untagged
@@ -265,3 +266,21 @@ MonoBehaviour:
   SciseOfCube: 0.77
   OuterColler: {r: 0.84400004, g: 0.25320002, b: 0, a: 0.46666667}
   InnerColler: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &5680131692996304086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7950749782550973647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64f49f185d0ffd344a30c421ee601395, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFootstepsSfx
+  pathFolower: {fileID: 5795788025339709590}
+  footstepId: zombie_footstep
+  stepDistance: 0.8
+  minStepInterval: 0.25
+  volumeScale: 0.6
+  maxJumpPerFrame: 2
