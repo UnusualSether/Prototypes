@@ -93,6 +93,22 @@ MonoBehaviour:
       a mans\xE3o, mas tenha cuidado com os perigos que ira encontrar! "
     m_Metadata:
       m_Items: []
+  - m_Id: 77917303689216
+    m_Localized: andar1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77919367286784
+    m_Localized: andar2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77921162448896
+    m_Localized: andar3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77922202636288
+    m_Localized: andar4
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

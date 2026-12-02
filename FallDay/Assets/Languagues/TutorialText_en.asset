@@ -103,6 +103,22 @@ MonoBehaviour:
       the mansion, but be careful with the dangers you find!'
     m_Metadata:
       m_Items: []
+  - m_Id: 77917303689216
+    m_Localized: Floor1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77919367286784
+    m_Localized: Floor2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77921162448896
+    m_Localized: Floor3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77922202636288
+    m_Localized: Floor4
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

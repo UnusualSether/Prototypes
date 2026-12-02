@@ -87,6 +87,22 @@ MonoBehaviour:
     m_Key: Tutorial Window 6
     m_Metadata:
       m_Items: []
+  - m_Id: 77917303689216
+    m_Key: Floor1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77919367286784
+    m_Key: Floor2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77921162448896
+    m_Key: Floor3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77922202636288
+    m_Key: Floor4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
