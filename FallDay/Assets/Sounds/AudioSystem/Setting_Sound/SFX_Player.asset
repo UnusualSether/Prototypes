@@ -46,6 +46,7 @@ MonoBehaviour:
   - id: player_hurt
     clips:
     - {fileID: 8300000, guid: 170ce555a69a84d4f9721a4f3100bfa5, type: 3}
+    - {fileID: 8300000, guid: 2291401dc64c72242a0f5f96f90c49f2, type: 3}
     volume: 1
     minPitch: 0.95
     maxPitch: 1.05

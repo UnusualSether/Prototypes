@@ -63,3 +63,33 @@ MonoBehaviour:
     minDistance: 2
     maxDistance: 30
     cooldown: 0.04
+  - id: Paper_Id
+    clips:
+    - {fileID: 8300000, guid: f9a1b232dacd48344adcdf5080ab2f19, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: Trinked_Select
+    clips:
+    - {fileID: 8300000, guid: 413fa2802d391f941a505169215c243b, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04
+  - id: Locked_Trinked
+    clips:
+    - {fileID: 8300000, guid: 3bb850aecae3d5e4bb6998bf9333fb5e, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 30
+    cooldown: 0.04

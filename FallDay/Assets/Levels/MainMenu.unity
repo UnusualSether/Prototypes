@@ -756,10 +756,14 @@ MonoBehaviour:
   footstepId: footstep
   monsterAttackId: monster_attack
   playerHurtId: player_hurt
+  coinId: coin
+  minHurtVolume: 0.25
+  maxHurtVolume: 1
+  fullVolumeDamageRatio: 0.5
   stepDistance: 0.6
   minStepInterval: 0.2
   maxJumpPerFrame: 2
-  hurtThresholdPercent: 0.1
+  hurtThresholdPercent: 0.019
   debugLog: 1
 --- !u!1001 &1736291805
 PrefabInstance:
@@ -841,12 +845,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1802546155}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c99ba13170530345990d92eed3ea5f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISoundManager
   sounds: []
+  overrides: {fileID: 11400000, guid: 6b7d5443b3598a7448946c9b1290ffd4, type: 2}
 --- !u!82 &1802546163
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1003,6 +1008,7 @@ MonoBehaviour:
   clickId: ui_click
   slideId: ui_slide
   debugLog: 0
+  overrides: {fileID: 11400000, guid: 6b7d5443b3598a7448946c9b1290ffd4, type: 2}
 --- !u!1001 &2046534469
 PrefabInstance:
   m_ObjectHideFlags: 0
