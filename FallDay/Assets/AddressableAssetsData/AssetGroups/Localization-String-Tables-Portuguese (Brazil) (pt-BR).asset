@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Portuguese (Brazil) (pt-BR)
   m_GUID: 98553ecdf9b91f841b32e2be28fad834
   m_SerializeEntries:
+  - m_GUID: 3f5bb97b90b9fe846931ed55b64becc1
+    m_Address: TutorialText_pt-BR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-BR
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fe0e103b53ddc0a47ad139694755a6f3
     m_Address: MainMenuL_pt-BR
     m_ReadOnly: 1
