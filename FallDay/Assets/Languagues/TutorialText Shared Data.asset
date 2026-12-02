@@ -103,6 +103,10 @@ MonoBehaviour:
     m_Key: Floor4
     m_Metadata:
       m_Items: []
+  - m_Id: 343795752587264
+    m_Key: Vibration
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
