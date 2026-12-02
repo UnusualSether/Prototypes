@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlaylist
   tracks:
   - {fileID: 8300000, guid: 548356c94906d9e4ab62d9a0599ffd96, type: 3}
-  - {fileID: 8300000, guid: da7344b4783fb684492c2281a8d01956, type: 3}
+  - {fileID: 8300000, guid: 00b001abd6eb8ab49b90c6365beee454, type: 3}
   volume: 1
   shuffle: 1
   fadeTime: 1.5

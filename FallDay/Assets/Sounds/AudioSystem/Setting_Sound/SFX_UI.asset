@@ -105,9 +105,9 @@ MonoBehaviour:
     cooldown: 0.2
   - id: trinket_equip
     clips:
-    - {fileID: 8300000, guid: 6179650fb7d56b744a04813cf1b4c655, type: 3}
-    volume: 1
-    minPitch: 0.95
+    - {fileID: 8300000, guid: 413fa2802d391f941a505169215c243b, type: 3}
+    volume: 0.763
+    minPitch: 0.855
     maxPitch: 1.05
     spatialBlend: 0
     minDistance: 2
