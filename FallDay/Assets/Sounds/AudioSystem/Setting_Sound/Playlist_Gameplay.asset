@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c164960367630fb409147fc06ee221fd, type: 3}
   m_Name: Playlist_Gameplay
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlaylist
-  tracks:
-  - {fileID: 8300000, guid: 548356c94906d9e4ab62d9a0599ffd96, type: 3}
+  tracks: []
   volume: 1
   shuffle: 1
   fadeTime: 1.5
